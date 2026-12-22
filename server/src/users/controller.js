@@ -18,7 +18,7 @@ const usersController = {
             return resp.status(200).json();
         } catch (error) {
             return resp.status(500).json({
-                error: error,
+                error: error.message,
             });
         }
     },

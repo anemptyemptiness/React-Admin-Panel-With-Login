@@ -1,26 +1,23 @@
 const { db } = require("../prisma/db");
-const { hashPassword } = require("../utils/passwordCrypting");
+const { hashPassword, verifyPassword } = require("../utils/passwordCrypting");
 const { smtp } = require("../smtp/smtp");
 const { getRegistrationTemplate } = require("../smtp/templates");
+const { UserStatuses } = require("../models/users");
 
 const userService = {
     async register(user) {
-        try {
-            await db.orm.public.Users.create({
-                name: user.name,
-                email: user.email,
-                password: await hashPassword(user.password),
-                status: UserStatuses.UNVERIFIED,
-            });
+        await db.orm.public.Users.create({
+            name: user.name,
+            email: user.email,
+            password: await hashPassword(user.password),
+            status: UserStatuses.UNVERIFIED,
+        });
 
-            await smtp.sendMail(
-                user.email,
-                "Task 5 itransition: Подтверждение регистрации",
-                getRegistrationTemplate(user.email),
-            );
-        } catch (error) {
-            return error;
-        }
+        void smtp.sendMail(
+            user.email,
+            "Task 5 itransition: Подтверждение регистрации",
+            getRegistrationTemplate(user.email),
+        );
     },
 
     async login(email, password) {
@@ -33,7 +30,7 @@ const userService = {
             });
             
             if (!user) throw new Error(`get user: user ${email} not found`);
-            if (await hashPassword(password) !== user.password) throw new Error(`invalid password`);
+            if (!(await verifyPassword())) throw new Error(`invalid password`);
             
             await db.orm.public.Users.where({ email: email }).updateFirst({ lastLoginAt: new Date() });
         } catch (error) {

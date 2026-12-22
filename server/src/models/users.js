@@ -3,3 +3,7 @@ const UserStatuses = Object.freeze({
     ACTIVE: "active",
     BLOCKED: "blocked",
 })
+
+module.exports = {
+    UserStatuses,
+};
