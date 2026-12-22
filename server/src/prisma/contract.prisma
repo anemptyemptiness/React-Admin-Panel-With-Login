@@ -1,0 +1,21 @@
+// use prisma-8
+capabilities {
+  +postgres18
+  +postgresDriver
+}
+
+model Users {
+  id          Int        @id @default(autoincrement())
+  email       String     @unique
+  password    String
+  name        String
+  status      UserStatus
+  lastLoginAt DateTime   @default(now()) @onCreate(now())
+}
+
+enum UserStatus {
+  @@type("pg/text@1")
+  Unverified = "unverified"
+  Active = "active"
+  Blocked = "blocked"
+}

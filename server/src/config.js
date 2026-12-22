@@ -1,0 +1,29 @@
+const { z } = require("zod");
+
+const envSchema = z.object({
+    NODE_ENV: z.enum(["development", "production"]).default("development"),
+    
+    CLIENT_URL: z.string(),
+    
+    SERVER_HOST: z.string(),
+    SERVER_PORT: z.coerce.number(),
+    
+    DATABASE_URL: z.string(),
+
+    PASSWORD_SALT: z.string(),
+
+    SMTP_HOST: z.string(),
+    SMTP_PORT: z.string(),
+    SMTP_USER: z.string(),
+    SMTP_PASS: z.string(),
+})
+
+const parsed = envSchema.safeParse(process.env)
+
+if (!parsed.success) {
+    throw new Error(`Error: ${parsed.error}.\nConfiguration download is failed.`);
+}
+
+module.exports = {
+    config: parsed.data,
+};
