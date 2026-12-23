@@ -37,7 +37,7 @@ class SMTPTransporter {
 
     async sendMail(to, subject, message) {
         try {
-            const transporter = (await this.ready) || (this.#connect());
+            const transporter = (await this.ready) || (await this.#connect());
             if (!transporter) {
                 throw new Error("SMTP server is unavailable");
             }

@@ -7,6 +7,8 @@ const envSchema = z.object({
     
     SERVER_HOST: z.string(),
     SERVER_PORT: z.coerce.number(),
+
+    SESSION_SECRET: z.string(),
     
     DATABASE_URL: z.string(),
 

@@ -8,7 +8,7 @@ usersRouter.post("/register", usersController.register);
 usersRouter.post("/login", usersController.login);
 usersRouter.post("/logout", usersController.logout);
 usersRouter.get("/approve/:email", usersController.approve);
-usersRouter.get("/", usersController.getListByFilter);
+usersRouter.get("/", checkAccess, usersController.getListByFilter);
 usersRouter.delete("/", checkAccess, usersController.delete);
 usersRouter.post("/block", checkAccess, usersController.block);
 usersRouter.post("/unblock", checkAccess, usersController.unblock);

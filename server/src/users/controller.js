@@ -27,11 +27,11 @@ const usersController = {
         try {
             const {email, password} = req.body;
 
-            await userService.login(email, password);
+            const user = await userService.login(email, password);
 
-            req.session.email = email;
+            req.session.id = String(user.id);
 
-            return resp.json(200).json();
+            return resp.status(200).json();
         } catch (error) {
             return resp.status(500).json({
                 error: error.message,
@@ -46,6 +46,10 @@ const usersController = {
             await userService.logout(email);
 
             req.session.destroy();
+            resp.clearCookie(req.sessionID, {
+                httpOnly: true,
+                secure: req.secure || false,
+            })
 
             return resp.status(200).json();
         } catch (error) {

@@ -10,10 +10,11 @@ app.use(cors({
     origin: config.CLIENT_URL,
     methods: ["GET", "POST", "DELETE", "OPTIONS"],
     allowedHeaders: ["*"],
+    credentials: true,
 }));
 app.use(express.json());
 app.use(session({
-    secret: "secret",
+    secret: config.SESSION_SECRET,
     cookie: (req) => {
         return {
             httpOnly: true,

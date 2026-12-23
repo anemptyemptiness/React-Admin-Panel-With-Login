@@ -26,13 +26,16 @@ const userService = {
             where({
                 email: email,
             }).
-            where((user) => {user.status.neq(UserStatuses.BLOCKED)}).
+            where((user) => user.status.neq(UserStatuses.BLOCKED)).
+            select("id", "password").
             first();
         
         if (!user) throw new Error(`get user: user ${email} not found`);
         if (!(await verifyPassword(user.password, password))) throw new Error(`invalid password`);
         
         await db.orm.public.Users.where({ email: email }).updateFirst({ lastLoginAt: new Date() });
+
+        return user;
     },
 
     async logout(email) {
@@ -65,6 +68,7 @@ const userService = {
                 (filter.status ? (u) => u.status.eq(filter.status) : {})
             ).
             orderBy((u) => filter.lastLoginAt === "1" ? u.lastLoginAt.asc() : u.lastLoginAt.desc()).
+            select("id", "email", "name", "status", "lastLoginAt").
             all();
     },
 
@@ -91,6 +95,9 @@ const userService = {
             where(
                 (u) => u.email.in(emails),
             ).
+            where(
+                (u) => u.status.eq(UserStatuses.BLOCKED),
+            )
             updateAll({
                 status: UserStatuses.ACTIVE,
             });
@@ -104,12 +111,12 @@ const userService = {
             deleteAll();
     },
 
-    async getByEmail(email) {
+    async getById(id) {
         const user = await db.orm.public.Users.first({
-            email: email,
+            id: id,
         });
 
-        if (!user) throw new Error(`get user: user ${email} not found`);
+        if (!user) throw new Error(`get user: user id=${id} not found`);
 
         return user;
     }
