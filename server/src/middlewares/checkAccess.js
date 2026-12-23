@@ -3,11 +3,11 @@ const { UserStatuses } = require("../models/users");
 
 async function checkAccess(req, resp, next) {
     try {
-        if (!req.session || !req.session.id) return resp.status(401).json({
+        if (!req.session || !req.session.userId) return resp.status(401).json({
             error: "invalid session",
         });
 
-        const user = await userService.getByEmail(req.session.id);
+        const user = await userService.getById(req.session.userId);
         if (!user) return resp.status(401).json({
             error: "user not found",
         });

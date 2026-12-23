@@ -7,10 +7,16 @@ import contractJson from './contract.json' with { type: 'json' };
 
 export const contract = contractFromJson<Contract>(contractJson);
 
-const envFile = process.env.NODE_ENV === "production" ? ".env.production" : ".env.development";
+const localEnvFile =
+  process.env.NODE_ENV === "production" ? ".env.production" : ".env.development";
 
-if (fs.existsSync(envFile)) {
-  process.loadEnvFile(envFile);
+const candidates = ["/run/secrets/backend_env", localEnvFile];
+
+for (const file of candidates) {
+  if (fs.existsSync(file)) {
+    process.loadEnvFile(file);
+    break;
+  }
 }
 
 export const db = postgres({

@@ -29,7 +29,7 @@ const usersController = {
 
             const user = await userService.login(email, password);
 
-            req.session.id = String(user.id);
+            req.session.userId = String(user.id);
 
             return resp.status(200).json();
         } catch (error) {

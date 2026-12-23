@@ -1,4 +1,15 @@
+const fs = require("node:fs");
 const { z } = require("zod");
+
+const localEnvFile =
+  process.env.NODE_ENV === "production" ? ".env.production" : ".env.development";
+
+for (const file of ["/run/secrets/backend_env", localEnvFile]) {
+  if (fs.existsSync(file)) {
+    process.loadEnvFile(file);
+    break;
+  }
+}
 
 const envSchema = z.object({
     NODE_ENV: z.enum(["development", "production"]).default("development"),

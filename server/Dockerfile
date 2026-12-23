@@ -13,7 +13,8 @@ ENV NODE_ENV=development
 
 COPY --from=builder /app/package.json ./
 COPY --from=builder /app/node_modules ./node_modules
+COPY --from=builder /app/src ./src
 
 EXPOSE 3001
 
-CMD ["npx", "tsx", "--env-file=.env.development", "./src/server.js"]
+CMD ["npx", "tsx", "./src/server.js"]

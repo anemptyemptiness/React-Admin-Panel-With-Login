@@ -4,6 +4,8 @@ services:
     build:
       context: ../../server
       dockerfile: Dockerfile
+    secrets:
+      - backend_env
     container_name: task-5-server
     restart: unless-stopped
     ports:
@@ -11,6 +13,8 @@ services:
     depends_on:
       db:
         condition: service_healthy
+    networks:
+      - backend_network
 
   db:
     image: postgres:18.7-alpine3.24
@@ -28,6 +32,18 @@ services:
       retries: 10
       start_period: 30s
     restart: unless-stopped
+    networks:
+      - backend_network
 
 volumes:
   pgdata:
+
+networks:
+  backend_network:
+    driver: bridge
+
+secrets:
+  backend_env:
+    file: ../../server/.env.production
+  # frontend_env:
+    # file: 
