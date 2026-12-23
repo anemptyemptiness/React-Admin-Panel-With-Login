@@ -16,7 +16,7 @@ app.use(session({
         return {
             httpOnly: true,
             secure: req.secure || false,
-            maxAge: 60000, // 60 секунд
+            maxAge: 600000, // 600 секунд
         }
     },
     resave: false,

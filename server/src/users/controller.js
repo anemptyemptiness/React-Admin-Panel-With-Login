@@ -25,30 +25,32 @@ const usersController = {
 
     async login(req, resp) {
         try {
-            const [email, password] = req.body;
+            const {email, password} = req.body;
 
             await userService.login(email, password);
 
-            req.cookie.email = email;
+            req.session.email = email;
 
             return resp.json(200).json();
         } catch (error) {
             return resp.status(500).json({
-                error: error,
+                error: error.message,
             });
         }
     },
 
     async logout(req, resp) {
         try {
-            const email = req.cookie.email;
+            const email = req.session.email;
 
             await userService.logout(email);
 
             req.session.destroy();
+
+            return resp.status(200).json();
         } catch (error) {
             return resp.status(500).json({
-                error: error,
+                error: error.message,
             });
         }
     },
@@ -63,27 +65,29 @@ const usersController = {
             return resp.status(200).json();
         } catch (error) {
             return resp.status(500).json({
-                error: error,
+                error: error.message,
             });
         }
     },
 
     async getListByFilter(req, resp) {
         try {
-            const [
+            const {
                 lastLoginAt,
                 email,
-            ] = req.query;
+                status,
+            } = req.query;
 
             return resp.status(200).json({
                 users: await userService.getListByFilter({
                     email: email,
+                    status: status,
                     lastLoginAt: lastLoginAt,
                 }),
             });
         } catch (error) {
             return resp.status(500).json({
-                error: error,
+                error: error.message,
             });
         }
     },
@@ -92,48 +96,69 @@ const usersController = {
         try {
             const emails = req.body.emails;
 
-            if (!Array.isArray(emails)) return resp.status(400).json({ error: "invalid emails" });
+            if (!usersController.checkEmails(emails)) return resp.status(400).json({ error: "invalid email" });
             if (emails.length === 0) return resp.status(200).json();
-            
-            for (let i = 0; i < emails.length; i++)
-                if (typeof emails.at(i) !== "string") return resp.status(400).json({ error: "invalid email" });
 
+            await userService.delete(emails);
 
+            return resp.status(200).json()
         } catch (error) {
             return resp.status(500).json({
-                error: error,
+                error: error.message,
             });
         }
     },
 
     async block(req, resp) {
         try {
-            
+            const emails = req.body.emails;
+
+            if (!usersController.checkEmails(emails)) return resp.status(400).json({ error: "invalid email" });
+            if (emails.length === 0) return resp.status(200).json();
+
+            await userService.block(emails);
+
+            return resp.status(200).json()
         } catch (error) {
             return resp.status(500).json({
-                error: error,
+                error: error.message,
             });
         }
     },
 
     async unblock(req, resp) {
         try {
-            
+            const emails = req.body.emails;
+
+            if (!usersController.checkEmails(emails)) return resp.status(400).json({ error: "invalid email" });
+            if (emails.length === 0) return resp.status(200).json();
+
+            await userService.unblock(emails);
+
+            return resp.status(200).json()
         } catch (error) {
             return resp.status(500).json({
-                error: error,
+                error: error.message,
             });
         }
     },
 
     async deleteUnverified(req, resp) {
         try {
-            
+            await userService.deleteUnverified();
+
+            return resp.status(200).json()
         } catch (error) {
             return resp.status(500).json({
-                error: error,
+                error: error.message,
             });
         }
+    },
+
+    checkEmails(emails) {
+        if (!Array.isArray(emails)) return false;
+        for (let i = 0; i < emails.length; i++) if (typeof emails.at(i) !== "string") return false;
+        return true;
     },
 };
 

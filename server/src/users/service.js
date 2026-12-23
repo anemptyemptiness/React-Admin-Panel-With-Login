@@ -3,6 +3,7 @@ const { hashPassword, verifyPassword } = require("../utils/passwordCrypting");
 const { smtp } = require("../smtp/smtp");
 const { getRegistrationTemplate } = require("../smtp/templates");
 const { UserStatuses } = require("../models/users");
+const { email } = require("zod");
 
 const userService = {
     async register(user) {
@@ -21,130 +22,96 @@ const userService = {
     },
 
     async login(email, password) {
-        try {
-            const user = await db.orm.public.Users.first({
+        const user = await db.orm.public.Users.
+            where({
                 email: email,
-                status: {
-                    not: UserStatuses.BLOCKED,
-                },
-            });
-            
-            if (!user) throw new Error(`get user: user ${email} not found`);
-            if (!(await verifyPassword())) throw new Error(`invalid password`);
-            
-            await db.orm.public.Users.where({ email: email }).updateFirst({ lastLoginAt: new Date() });
-        } catch (error) {
-            return error;
-        }
+            }).
+            where((user) => {user.status.neq(UserStatuses.BLOCKED)}).
+            first();
+        
+        if (!user) throw new Error(`get user: user ${email} not found`);
+        if (!(await verifyPassword(user.password, password))) throw new Error(`invalid password`);
+        
+        await db.orm.public.Users.where({ email: email }).updateFirst({ lastLoginAt: new Date() });
     },
 
     async logout(email) {
-        try {
-            const user = await db.orm.public.Users.first({
+        const user = await db.orm.public.Users.
+            where({
                 email: email,
-            });
+            }).
+            first();
 
-            if (!user) throw new Error(`get user: user ${email} not found`);
-        } catch (error) {
-            return error;
-        }
+        if (!user) throw new Error(`get user: user ${email} not found`);
     },
 
     async approve(email) {
-        try {
-            const user = await db.orm.public.Users.first({ 
-                email: email, 
-                status: UserStatuses.UNVERIFIED,
-            });
+        const user = await db.orm.public.Users.
+            where({ email: email }).
+            first();
 
-            if (!user) throw new Error(`get user: user ${email} not found`);
+        if (!user) throw new Error(`get user: user ${email} not found`);
+        if (user.status !== UserStatuses.UNVERIFIED) throw new Error(`user is not in status 'unverified'`);
 
-            await db.orm.public.Users.where({ email: email }).updateFirst({ status: UserStatuses.ACTIVE });
-        } catch (error) {
-            return error;
-        }
+        await db.orm.public.Users.where({ email: email }).updateFirst({ status: UserStatuses.ACTIVE });
     },
 
     async getListByFilter(filter) {
-        try {
-            return await db.orm.public.Users.where({
-                email: {
-                    contains: filter.email,
-                    mode: "insensitive",
-                },
-            }).orderBy({
-                lastLoginAt: filter.lastLoginAt === 1 ? "ASC" : "DESC",
-            }).all();
-        } catch (error) {
-            return error;
-        }
+        return await db.orm.public.Users.
+            where(
+                (filter.email ? (u) => u.email.ilike(`%${filter.email}%`) : {})
+            ).
+            where(
+                (filter.status ? (u) => u.status.eq(filter.status) : {})
+            ).
+            orderBy((u) => filter.lastLoginAt === "1" ? u.lastLoginAt.asc() : u.lastLoginAt.desc()).
+            all();
     },
 
     async delete(emails) {
-        try {
-            await db.orm.public.Users.where({
-                email: {
-                    in: emails,
-                },
-            }).deleteAll();
-        } catch (error) {
-            return error;
-        }
+        await db.orm.public.Users.
+            where(
+                (u) => u.email.in(emails),
+            ).
+            deleteAll();
     },
 
     async block(emails) {
-        try {
-            await db.orm.public.Users.where({
-                email: {
-                    in: emails,
-                },
-            }).updateAll({
+        await db.orm.public.Users.
+            where(
+                (u) => u.email.in(emails),
+            ).
+            updateAll({
                 status: UserStatuses.BLOCKED,
             });
-        } catch (error) {
-            return error;
-        }
     },
 
     async unblock(emails) {
-        try {
-            await db.orm.public.Users.where({
-                email: {
-                    in: emails,
-                },
-            }).updateAll({
+        await db.orm.public.Users.
+            where(
+                (u) => u.email.in(emails),
+            ).
+            updateAll({
                 status: UserStatuses.ACTIVE,
             });
-        } catch (error) {
-            return error;
-        }
     },
 
-    async deleteUnverified(emails) {
-        try {
-            await db.orm.public.Users.where({
-                email: {
-                    in: emails,
-                },
+    async deleteUnverified() {
+        await db.orm.public.Users.
+            where({
                 status: UserStatuses.UNVERIFIED,
-            }).deleteAll();
-        } catch (error) {
-            return error;
-        }
+            }).
+            deleteAll();
     },
 
     async getByEmail(email) {
-        try {
-            const user = await db.orm.public.Users.first({
-                email: email,
-            });
+        const user = await db.orm.public.Users.first({
+            email: email,
+        });
 
-            if (!user) throw new Error(`get user: user ${email} not found`);
+        if (!user) throw new Error(`get user: user ${email} not found`);
 
-            return user;
-        } catch (error) {
-            return error;
-        }
+        return user;
     }
 };
 
