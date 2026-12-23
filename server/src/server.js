@@ -7,7 +7,9 @@ const { usersRouter } = require("./users/router");
 const app = express();
 
 app.use(cors({
-    origin: ""
+    origin: config.CLIENT_URL,
+    methods: ["GET", "POST", "DELETE", "OPTIONS"],
+    allowedHeaders: ["*"],
 }));
 app.use(express.json());
 app.use(session({

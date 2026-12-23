@@ -10,8 +10,6 @@ const envSchema = z.object({
     
     DATABASE_URL: z.string(),
 
-    PASSWORD_SALT: z.string(),
-
     SMTP_HOST: z.string(),
     SMTP_PORT: z.string(),
     SMTP_USER: z.string(),
