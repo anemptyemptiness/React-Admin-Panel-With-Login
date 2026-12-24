@@ -1,9 +1,8 @@
 const { db } = require("../prisma/db");
-const { hashPassword, verifyPassword } = require("../utils/passwordCrypting");
+const { hashPassword } = require("../utils/passwordCrypting");
 const { smtp } = require("../smtp/smtp");
 const { getRegistrationTemplate } = require("../smtp/templates");
 const { UserStatuses } = require("../models/users");
-const { email } = require("zod");
 
 const userService = {
     async register(user) {
@@ -21,41 +20,11 @@ const userService = {
         );
     },
 
-    async login(email, password) {
-        const user = await db.orm.public.Users.
-            where({
-                email: email,
-            }).
-            where((user) => user.status.neq(UserStatuses.BLOCKED)).
-            select("id", "password").
-            first();
-        
-        if (!user) throw new Error(`get user: user ${email} not found`);
-        if (!(await verifyPassword(user.password, password))) throw new Error(`invalid password`);
-        
+    async login(email) {
         await db.orm.public.Users.where({ email: email }).updateFirst({ lastLoginAt: new Date() });
-
-        return user;
-    },
-
-    async logout(email) {
-        const user = await db.orm.public.Users.
-            where({
-                email: email,
-            }).
-            first();
-
-        if (!user) throw new Error(`get user: user ${email} not found`);
     },
 
     async approve(email) {
-        const user = await db.orm.public.Users.
-            where({ email: email }).
-            first();
-
-        if (!user) throw new Error(`get user: user ${email} not found`);
-        if (user.status !== UserStatuses.UNVERIFIED) throw new Error(`user is not in status 'unverified'`);
-
         await db.orm.public.Users.where({ email: email }).updateFirst({ status: UserStatuses.ACTIVE });
     },
 
@@ -112,14 +81,16 @@ const userService = {
     },
 
     async getById(id) {
-        const user = await db.orm.public.Users.first({
+        return await db.orm.public.Users.first({
             id: id,
         });
+    },
 
-        if (!user) throw new Error(`get user: user id=${id} not found`);
-
-        return user;
-    }
+    async getByEmail(email) {
+        return await db.orm.public.Users.first({
+            email: email,
+        });
+    },
 };
 
 module.exports = {

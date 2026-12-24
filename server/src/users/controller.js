@@ -1,4 +1,6 @@
 const { userService } = require("./service");
+const { verifyPassword } = require("../utils/passwordCrypting");
+const { UserStatuses } = require("../models/users");
 
 const usersController = {
     async register(req, resp) {
@@ -27,7 +29,18 @@ const usersController = {
         try {
             const {email, password} = req.body;
 
-            const user = await userService.login(email, password);
+            const user = await userService.getByEmail(email);
+            if (!user) return resp.status(400).json({
+                error: "invalid email or password",
+            })
+            if (user.status === UserStatuses.BLOCKED) return resp.status(400).json({
+                error: "invalid user status",
+            });
+            if (!(await verifyPassword(user.password, password))) return resp.status(400).json({
+                error: "invalid email or password",
+            });
+
+            await userService.login(email);
 
             req.session.userId = String(user.id);
 
@@ -43,7 +56,10 @@ const usersController = {
         try {
             const email = req.session.email;
 
-            await userService.logout(email);
+            const user = await userService.getByEmail(email);            
+            if (!user) return resp.status(400).json({
+                error: "invalid email",
+            });
 
             req.session.destroy();
             resp.clearCookie(req.sessionID, {
@@ -62,7 +78,14 @@ const usersController = {
     async approve(req, resp) {
         try {
             const email = req.params.email;
-            if (!email || email === "") return resp.status(400).json({ error: "Email is invalid" });
+            
+            const user = await userService.getByEmail(email);
+            if (!user) return resp.status(400).json({
+                error: "invalid email",
+            });
+            if (user.status !== UserStatuses.UNVERIFIED) return resp.status(400).json({
+                error: "invalid user status",
+            });
 
             await userService.approve(email);
 

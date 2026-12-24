@@ -1,15 +1,18 @@
 import mailIcon from "../../assets/mail-icon.png";
 import eyeClosed from "../../assets/eye-closed.png";
 import eyeOpened from "../../assets/eye-opened.png";
+import errorIcon from "../../assets/error-icon.png";
 import { usersAPI } from "../../api/users";
-import { useCallback, useState } from "react";
+import { useState } from "react";
+import { useNavigate } from "react-router";
 
 export function LoginPage() {
   const [passwordIcon, setPasswordIcon] = useState(eyeClosed);
   const [isPasswordHidden, setIsPasswordHidden] = useState(true);
-  const [isLoading, setIsLoading] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [isError, setIsError] = useState(false);
+  const navigate = useNavigate();
 
   const showPassword = () => {
     setPasswordIcon(eyeOpened);
@@ -21,18 +24,29 @@ export function LoginPage() {
     setIsPasswordHidden(true);
   };
 
-  const handleSubmit = () {
+  const handleSubmit = async (e) => {
+    e.preventDefault();
 
+    try {
+      const resp = await usersAPI.login(email, password);
+      console.log(resp);
+      if (resp.status >= 400) {
+        setIsError(true);
+        return;
+      }
+
+      setIsError(false);
+
+      navigate("admin-panel", {});
+    } catch {
+      setIsError(true);
+    }
   };
 
   return (
     <>
       <div className="flex flex-col justify-center items-center text-[#716A85] w-3/5">
-        <form
-          action="/login"
-          method="post"
-          className="flex flex-col gap-4 w-1/3"
-        >
+        <form method="post" className="flex flex-col gap-4 w-2/7">
           <div className="flex flex-col gap-px">
             <span className="text-gray-400 text-xm -mb-1">
               Добро пожаловать
@@ -48,8 +62,11 @@ export function LoginPage() {
               <input
                 type="text"
                 name="email"
-                onChange={(e) => setEmail(e.target.trim())}
+                onChange={(e) => setEmail(e.target.value.trim())}
                 placeholder="example@gmail.com"
+                className={
+                  isError ? "border border-[#e63f3f] rounded-lg p-1" : ""
+                }
               />
             </div>
             <div className="p-1 mr-1">
@@ -63,8 +80,11 @@ export function LoginPage() {
               <input
                 type={isPasswordHidden ? "password" : "text"}
                 name="password"
-                onChange={(e) => setPassword(e.target)}
+                onChange={(e) => setPassword(e.target.value)}
                 placeholder="qwerty123456"
+                className={
+                  isError ? "border border-[#e63f3f] rounded-lg p-1" : ""
+                }
               />
             </div>
             <button
@@ -96,12 +116,22 @@ export function LoginPage() {
             </button>
           </div>
 
-          <button
-            type="submit"
-            className="mt-4 h-10 rounded-lg text-[#FFFFFF] bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] active:scale-95"
-          >
-            Войти
-          </button>
+          <div className="flex flex-col w-full">
+            {isError && (
+              <div className="flex items-center gap-2 text-[#DC2626] border border-[#FECACA] rounded-xl p-1 bg-[#FEE2E2]">
+                <img src={errorIcon} alt="error_icon" className="w-5 h-5" />
+                <span>Неверный email или пароль</span>
+              </div>
+            )}
+            <button
+              type="submit"
+              className="mt-4 h-10 rounded-lg text-[#FFFFFF] bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] active:scale-95"
+              // onSubmit={handleSubmit}
+              onClick={handleSubmit}
+            >
+              Войти
+            </button>
+          </div>
         </form>
 
         <div className="flex gap-1">
