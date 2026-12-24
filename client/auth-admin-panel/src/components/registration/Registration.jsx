@@ -1,0 +1,181 @@
+import mailIcon from "../../assets/mail-icon.png";
+import eyeClosed from "../../assets/eye-closed.png";
+import eyeOpened from "../../assets/eye-opened.png";
+import errorIcon from "../../assets/error-icon.png";
+import nameIcon from "../../assets/name-icon.png";
+import { usersAPI } from "../../api/users";
+import { useState } from "react";
+import { useNavigate } from "react-router";
+
+export function Registration() {
+  const [passwordIcon, setPasswordIcon] = useState(eyeClosed);
+  const [isPasswordHidden, setIsPasswordHidden] = useState(true);
+  const [name, setName] = useState("");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [confirmedPassword, setConfirmedPassword] = useState("");
+  const navigate = useNavigate();
+
+  const showPassword = () => {
+    setPasswordIcon(eyeOpened);
+    setIsPasswordHidden(false);
+  };
+
+  const hidePassword = () => {
+    setPasswordIcon(eyeClosed);
+    setIsPasswordHidden(true);
+  };
+
+  const registrationElementStyles =
+    "flex items-center justify-between border border-[#D8D2E8] rounded-lg bg-[#FFFFFF] text-[14px]";
+  const errorStyles =
+    "border border-[#e63f3f] rounded-lg focus:outline-none focus:border-[#e63f3f]";
+  const isPasswordMatch =
+    password === confirmedPassword &&
+    password.length != 0;
+  const isError = name.length === 0 || email.length === 0 || !isPasswordMatch;
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      const resp = await usersAPI.register({
+        email: email,
+        password: password,
+        name: name,
+      });
+      console.log(resp);
+      if (resp.status >= 400) {
+        navigate("/", { replace: true })
+        return;
+      }
+
+      navigate("/admin-panel", {
+        replace: true,
+      });
+    } catch {
+      navigate("/", { replace: true });
+    }
+  };
+
+  return (
+    <>
+      <div className="flex flex-col flex-1 items-center justify-center">
+        <div className="flex flex-col justify-center items-center text-[#716A85] w-2/5">
+          <form method="post" className="flex flex-col gap-4 w-2/7">
+            <div className="flex flex-col gap-px">
+              <span className="text-gray-400 text-xm -mb-1">
+                Добро пожаловать!
+              </span>
+              <span className="font-bold text-xl text-[#29243E]">
+                Регистрация
+              </span>
+            </div>
+
+            <div className={registrationElementStyles}>
+              <div className="flex flex-col p-1 ml-1 gap-1 w-full">
+                <span>Имя</span>
+                <input
+                  type="text"
+                  name="name"
+                  onChange={(e) => setName(e.target.value.trim())}
+                  placeholder="Иванов Иван"
+                  className={isError ? errorStyles : ""}
+                />
+              </div>
+              <div className="p-1 mr-1">
+                <img className="w-4 h-4" src={nameIcon} alt="mail_icon" />
+              </div>
+            </div>
+
+            <div className={registrationElementStyles}>
+              <div className="flex flex-col p-1 ml-1 gap-1 w-full">
+                <span>E-mail</span>
+                <input
+                  type="text"
+                  name="email"
+                  onChange={(e) => setEmail(e.target.value.trim())}
+                  placeholder="example@gmail.com"
+                  className={isError ? errorStyles : ""}
+                />
+              </div>
+              <div className="p-1 mr-1">
+                <img className="w-4 h-4" src={mailIcon} alt="mail_icon" />
+              </div>
+            </div>
+
+            <div className={registrationElementStyles}>
+              <div className="flex flex-col p-1 ml-1 w-full">
+                <span>Пароль</span>
+                <input
+                  type={isPasswordHidden ? "password" : "text"}
+                  name="password"
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="qwerty123456"
+                  className={isPasswordMatch ? "" : errorStyles}
+                />
+              </div>
+              <button
+                type="button"
+                className="p-1 mr-1 active:scale-95 cursor-pointer"
+                onPointerCancel={hidePassword}
+                onPointerDown={showPassword}
+                onPointerUp={hidePassword}
+                onPointerLeave={hidePassword}
+              >
+                <img
+                  className="w-4 h-4"
+                  src={passwordIcon}
+                  alt="password_eye_icon"
+                />
+              </button>
+            </div>
+
+            <div className={registrationElementStyles}>
+              <div className="flex flex-col p-1 ml-1 w-full">
+                <span>Подтвердите пароль</span>
+                <input
+                  type={isPasswordHidden ? "password" : "text"}
+                  name="password"
+                  onChange={(e) => setConfirmedPassword(e.target.value)}
+                  placeholder="qwerty123456"
+                  className={isPasswordMatch ? "" : errorStyles}
+                />
+              </div>
+              <button
+                type="button"
+                className="p-1 mr-1 active:scale-95 cursor-pointer"
+                onPointerCancel={hidePassword}
+                onPointerDown={showPassword}
+                onPointerUp={hidePassword}
+                onPointerLeave={hidePassword}
+              >
+                <img
+                  className="w-4 h-4"
+                  src={passwordIcon}
+                  alt="password_eye_icon"
+                />
+              </button>
+            </div>
+
+            <div className="flex flex-col w-full">
+              {isError && (
+                <div className="flex items-center gap-2 text-[#DC2626] border border-[#FECACA] rounded-xl p-1 bg-[#FEE2E2]">
+                  <img src={errorIcon} alt="error_icon" className="w-5 h-5" />
+                  <span>Заполните все поля</span>
+                </div>
+              )}
+              <button
+                type="submit"
+                className="mt-4 h-10 rounded-lg text-[#FFFFFF] bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] active:scale-95"
+                onClick={handleSubmit}
+              >
+                Зарегистрироваться
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </>
+  );
+}

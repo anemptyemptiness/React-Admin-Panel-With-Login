@@ -2,6 +2,8 @@ const { userService } = require("./service");
 const { verifyPassword } = require("../utils/passwordCrypting");
 const { UserStatuses } = require("../models/users");
 
+const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
+
 const usersController = {
     async register(req, resp) {
         try {
@@ -27,7 +29,7 @@ const usersController = {
 
     async login(req, resp) {
         try {
-            const {email, password} = req.body;
+            const {email, password, rememberMe} = req.body;
 
             const user = await userService.getByEmail(email);
             if (!user) return resp.status(400).json({
@@ -43,6 +45,8 @@ const usersController = {
             await userService.login(email);
 
             req.session.userId = String(user.id);
+            
+            if (rememberMe) req.session.cookie.maxAge = THIRTY_DAYS_MS;
 
             return resp.status(200).json();
         } catch (error) {
