@@ -1,4 +1,4 @@
-const { Router } = require("express");
+const { Router, urlencoded } = require("express");
 const { usersController } = require("./controller");
 const { checkAccess } = require("../middlewares/checkAccess");
 
@@ -13,6 +13,9 @@ usersRouter.delete("/", checkAccess, usersController.delete);
 usersRouter.post("/block", checkAccess, usersController.block);
 usersRouter.post("/unblock", checkAccess, usersController.unblock);
 usersRouter.delete("/unverified", checkAccess, usersController.deleteUnverified);
+usersRouter.post("/forgot-password", usersController.forgotPassword);
+usersRouter.post("/change-password", usersController.changePassword);
+usersRouter.get("/email-by-crypt-token/:token", usersController.getEmailByCryptToken)
 
 module.exports = {
     usersRouter: usersRouter,

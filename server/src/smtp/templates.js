@@ -5,6 +5,16 @@ const getRegistrationTemplate = (email) => {
     `;
 }
 
+const getForgotPasswordTemplate = (encryptedEmail) => {
+    return `Для восстановления пароля перейдите по ссылке: ${config.CLIENT_URL}/change-password/${encryptedEmail}`;
+}
+
+const getChangedPasswordTemplate = () => {
+    return "Ваш пароль был успешно изменён. Если это сделали не вы, немедленно обратитесь в техподдержку!"
+}
+
 module.exports = {
     getRegistrationTemplate: getRegistrationTemplate,
+    getForgotPasswordTemplate: getForgotPasswordTemplate,
+    getChangedPasswordTemplate: getChangedPasswordTemplate,
 };

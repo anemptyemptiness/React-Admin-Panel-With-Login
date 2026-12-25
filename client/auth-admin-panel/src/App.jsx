@@ -4,6 +4,8 @@ import { AdminPanel } from "./components/admin_panel/AdminPanel";
 import { BrowserRouter, Routes, Route } from "react-router";
 import { Registration } from "./components/registration/Registration";
 import { LoginPage } from "./components/login/Login";
+import { ForgotPassword } from "./components/password/ForgotPassword";
+import { ChangePassword } from "./components/password/ChangePassword";
 
 export default function App() {
   return (
@@ -15,6 +17,8 @@ export default function App() {
             <Route path="/" element={<LoginPage />} />
             <Route path="admin-panel" element={<AdminPanel />} />
             <Route path="registration" element={<Registration />} />
+            <Route path="forgot-password" element={<ForgotPassword />}/>
+            <Route path="change-password/:token" element={<ChangePassword />}/>
           </Routes>
         </BrowserRouter>
       </div>

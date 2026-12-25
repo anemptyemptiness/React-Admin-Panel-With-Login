@@ -46,9 +46,9 @@ export function Registration() {
         password: password,
         name: name,
       });
-      const respData = await resp.json();
       
       if (!resp.ok) {
+        const respData = await resp.json();
         setErrorMessage(respData.error);
         return;
       }
@@ -56,8 +56,9 @@ export function Registration() {
       navigate("/admin-panel", {
         replace: true,
       });
-    } catch {
-      navigate("/", { replace: true });
+    } catch (error) {
+      setErrorMessage(error);
+      return;
     }
   };
 

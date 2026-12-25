@@ -1,6 +1,7 @@
 const { userService } = require("./service");
 const { verifyPassword } = require("../utils/passwordCrypting");
 const { UserStatuses } = require("../models/users");
+const { decryptEmail } = require("../utils/crypt");
 
 const THIRTY_DAYS_MS = 30 * 24 * 60 * 60 * 1000;
 
@@ -182,6 +183,75 @@ const usersController = {
         } catch (error) {
             return resp.status(500).json({
                 error: error.message,
+            });
+        }
+    },
+
+    async forgotPassword(req, resp) {
+        try {
+            const email = req.body.email;
+            if (!email) return resp.status(400).json({
+                error: "invalid email",
+            });
+
+            const user = await userService.getByEmail(email);
+            if (!user) return resp.status(404).json({
+                error: "user not found",
+            });
+
+            await userService.forgotPassword(user.email);
+
+            return resp.status(200).json();
+        } catch (error) {
+            return resp.status(500).json({
+                error: error.message,
+            });
+        }
+    },
+
+    async changePassword(req, resp) {
+        try {
+            const { email, password } = req.body;
+            if (!email || !password) return resp.status(400).json({
+                error: "invalid email or password",
+            });
+
+            const user = await userService.getByEmail(email);
+            if (!user) return resp.status(404).json({
+                error: "user not found",
+            });
+            if (user.status === UserStatuses.BLOCKED) return resp.status(400).json({
+                error: "user is blocked",
+            });
+
+            await userService.changePassword(email, password);
+
+            return resp.status(200).json();
+        } catch (error) {
+            return resp.status(500).json({
+                error: error.message,
+            });
+        }
+    },
+
+    async getEmailByCryptToken(req, resp) {
+        try {
+            const token = req.params.token;
+            if (!token) return resp.status(400).json({
+                error: "invalid token",
+            });
+
+            const email = decryptEmail(token)
+            if (!email) return resp.status(400).json({
+                error: "invalid email",
+            });
+
+            return resp.status(200).json({
+                email: email,
+            });
+        } catch (error) {
+            return resp.status(500).json({
+                error: error.message
             });
         }
     },

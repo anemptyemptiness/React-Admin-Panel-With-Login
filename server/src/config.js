@@ -27,6 +27,8 @@ const envSchema = z.object({
     SMTP_PORT: z.string(),
     SMTP_USER: z.string(),
     SMTP_PASS: z.string(),
+
+    CRYPT_SECRET: z.string(),
 })
 
 const parsed = envSchema.safeParse(process.env)

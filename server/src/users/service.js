@@ -1,8 +1,13 @@
 const { db } = require("../prisma/db");
 const { hashPassword } = require("../utils/passwordCrypting");
 const { smtp } = require("../smtp/smtp");
-const { getRegistrationTemplate } = require("../smtp/templates");
+const { 
+    getRegistrationTemplate, 
+    getForgotPasswordTemplate,
+    getChangedPasswordTemplate,
+} = require("../smtp/templates");
 const { UserStatuses } = require("../models/users");
+const { encryptEmail } = require("../utils/crypt");
 
 const userService = {
     async register(user) {
@@ -80,6 +85,34 @@ const userService = {
                 status: UserStatuses.UNVERIFIED,
             }).
             deleteAll();
+    },
+
+    async forgotPassword(email) {
+        const encryptedEmail = encryptEmail(email);
+
+        await smtp.sendMail(
+            email, 
+            "Task 5 itransition: Восстановление пароля", 
+            getForgotPasswordTemplate(encryptedEmail),
+        );
+    },
+
+    async changePassword(email, password) {
+        await db.orm.public.Users.
+            where({
+                email: email,
+            }).
+            updateFirst({
+                password: await hashPassword(password),
+            });
+        
+        try {
+            void smtp.sendMail(
+                email, 
+                "Task 5 itransition: Пароль изменён", 
+                getChangedPasswordTemplate(),
+            )
+        } catch {}
     },
 
     async getById(id) {

@@ -34,7 +34,7 @@ export function LoginPage() {
         password: password,
         rememberMe: rememberMe,
       });
-      console.log(resp);
+      
       if (resp.status >= 400) {
         setIsError(true);
         return;
@@ -125,6 +125,9 @@ export function LoginPage() {
               <button
                 type="button"
                 className="hover:text-[#4a4092] hover:underline active:scale-95 cursor-pointer text-[#6355C7]"
+                onClick={() => {
+                  navigate("/forgot-password", { replace: true });
+                }}
               >
                 Забыли пароль?
               </button>
