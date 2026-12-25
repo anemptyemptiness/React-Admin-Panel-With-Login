@@ -3,6 +3,7 @@ import eyeClosed from "../../assets/eye-closed.png";
 import eyeOpened from "../../assets/eye-opened.png";
 import errorIcon from "../../assets/error-icon.png";
 import nameIcon from "../../assets/name-icon.png";
+import arrowLeft from "../../assets/arrow-left.png";
 import { usersAPI } from "../../api/users";
 import { useState } from "react";
 import { useNavigate } from "react-router";
@@ -14,6 +15,7 @@ export function Registration() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmedPassword, setConfirmedPassword] = useState("");
+  const [errorMessage, setErrorMessage] = useState("");
   const navigate = useNavigate();
 
   const showPassword = () => {
@@ -33,7 +35,7 @@ export function Registration() {
   const isPasswordMatch =
     password === confirmedPassword &&
     password.length != 0;
-  const isError = name.length === 0 || email.length === 0 || !isPasswordMatch;
+  const isError = name.length === 0 || email.length === 0 || !isPasswordMatch || errorMessage;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -44,9 +46,10 @@ export function Registration() {
         password: password,
         name: name,
       });
-      console.log(resp);
-      if (resp.status >= 400) {
-        navigate("/", { replace: true })
+      const respData = await resp.json();
+      
+      if (!resp.ok) {
+        setErrorMessage(respData.error);
         return;
       }
 
@@ -63,6 +66,22 @@ export function Registration() {
       <div className="flex flex-col flex-1 items-center justify-center">
         <div className="flex flex-col justify-center items-center text-[#716A85] w-2/5">
           <form method="post" className="flex flex-col gap-4 w-2/7">
+            <div className="flex items-center gap-1 text-[12px]">
+              <div>
+                <img className="w-3 h-3" src={arrowLeft} alt="arrow_left_pic" />
+              </div>
+              <div>
+                <button
+                  type="button"
+                  className="hover:underline cursor-pointer"
+                  onClick={() => {
+                    navigate("/", { replace: true });
+                  }}
+                >
+                  Назад
+                </button>
+              </div>
+            </div>
             <div className="flex flex-col gap-px">
               <span className="text-gray-400 text-xm -mb-1">
                 Добро пожаловать!
@@ -162,13 +181,18 @@ export function Registration() {
               {isError && (
                 <div className="flex items-center gap-2 text-[#DC2626] border border-[#FECACA] rounded-xl p-1 bg-[#FEE2E2]">
                   <img src={errorIcon} alt="error_icon" className="w-5 h-5" />
-                  <span>Заполните все поля</span>
+                  <span>
+                    {errorMessage.length === 0
+                      ? "Заполните все поля"
+                      : errorMessage}
+                  </span>
                 </div>
               )}
               <button
                 type="submit"
-                className="mt-4 h-10 rounded-lg text-[#FFFFFF] bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] active:scale-95"
+                className={`mt-4 h-10 rounded-lg text-[#FFFFFF] bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] active:scale-95 ${isError ? "cursor-not-allowed" : ""}`}
                 onClick={handleSubmit}
+                disabled={isError}
               >
                 Зарегистрироваться
               </button>

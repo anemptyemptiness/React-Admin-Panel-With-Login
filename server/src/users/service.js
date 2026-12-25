@@ -13,11 +13,13 @@ const userService = {
             status: UserStatuses.UNVERIFIED,
         });
 
-        void smtp.sendMail(
-            user.email,
-            "Task 5 itransition: Подтверждение регистрации",
-            getRegistrationTemplate(user.email),
-        );
+        try {
+            void smtp.sendMail(
+                user.email,
+                "Task 5 itransition: Подтверждение регистрации",
+                getRegistrationTemplate(user.email),
+            );
+        } catch {}
     },
 
     async login(email) {
