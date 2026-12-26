@@ -62,7 +62,7 @@ export function Registration() {
       successToast("Регистрация прошла успешно! Вам на почту отправлено письмо с дальнейшими шагами");
     } catch (error) {
       errorToast("Что-то пошло не так...");
-      setErrorMessage(error);
+      setErrorMessage(error.message);
       return;
     }
   };

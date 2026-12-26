@@ -47,7 +47,7 @@ export function ChangePassword() {
 
       if (!resp.ok) {
         const respData = await resp.json();
-        setErrorMessage(respData.message);
+        setErrorMessage(respData.error);
         errorToast("Что-то пошло не так...");
         return;
       }
@@ -56,7 +56,7 @@ export function ChangePassword() {
       successToast("Пароль успешно изменён!");
     } catch (error) {
       errorToast("Что-то пошло не так...");
-      setErrorMessage(error);
+      setErrorMessage(error.message);
       return;
     }
   };
@@ -180,7 +180,7 @@ export function ChangePassword() {
                 </>
               )}
               <button
-                className="h-8 text-[##6355C7] hover:text-[#5042AE] active:scale-95 underline cursor-pointer"
+                className="h-8 text-[#6355C7] hover:text-[#5042AE] active:scale-95 underline cursor-pointer"
                 onClick={() => {
                   navigate("/", { replace: true });
                 }}

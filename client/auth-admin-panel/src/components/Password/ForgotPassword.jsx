@@ -32,7 +32,7 @@ export function ForgotPassword() {
       successToast("На ваш почтовый ящик было отправлено письмо с дальнейшими шагами");
     } catch (error) {
       errorToast("Что-то пошло не так...");
-      setErrorMessage(error);
+      setErrorMessage(error.message);
       return;
     }
   };
@@ -98,7 +98,7 @@ export function ForgotPassword() {
                     Отправить ссылку
                   </button>
                   <button
-                    className="h-8 text-[##6355C7] hover:text-[#5042AE] active:scale-95 underline cursor-pointer"
+                    className="h-8 text-[#6355C7] hover:text-[#5042AE] active:scale-95 underline cursor-pointer"
                     onClick={() => {
                       navigate("/", { replace: true });
                     }}
