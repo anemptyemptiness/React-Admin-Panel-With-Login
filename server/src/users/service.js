@@ -36,17 +36,25 @@ const userService = {
     },
 
     async getListByFilter(filter) {
-        return await db.orm.public.Users.
-            where(
-                (filter.email ? (u) => u.email.ilike(`%${filter.email}%`) : {})
-            ).
-            where(
-                (filter.status ? (u) => u.status.eq(filter.status) : {})
-            ).
-            orderBy((u) => filter.emailSort === "1" ? u.email.asc() : u.email.desc()).
-            orderBy((u) => filter.lastLoginAt === "1" ? u.lastLoginAt.asc() : u.lastLoginAt.desc()).
-            select("id", "email", "name", "status", "lastLoginAt").
-            all();
+        let query = db.orm.public.Users;
+
+        if (filter.email) {
+            query = query.where((u) => u.email.ilike(`%${filter.email}%`));
+        }
+
+        if (filter.status) {
+            query = query.where((u) => u.status.eq(filter.status));
+        }
+
+        if (filter.lastLoginAt !== undefined) {
+            query = query.orderBy((u) =>
+                filter.lastLoginAt === "1" ? u.lastLoginAt.asc() : u.lastLoginAt.desc()
+            );
+        }
+
+        return await query
+            .select("id", "email", "name", "status", "lastLoginAt")
+            .all();
     },
 
     async delete(emails) {

@@ -66,12 +66,12 @@ export const usersAPI = {
         })
     },
 
-    async getUsersByFilter({ email, emailSort, status, lastLoginAt }) {
+    async getUsersByFilter({ email, status, lastLoginAt }) {
         const url = new URL(config.VITE_SERVER_URL + "/");
-        url.searchParams.append("email", email);
-        url.searchParams.append("emailSort", emailSort);
-        url.searchParams.append("status", status);
-        url.searchParams.append("lastLoginAt", lastLoginAt );
+
+        if (email) url.searchParams.append("email", email);
+        if (status) url.searchParams.append("status", status);
+        if (lastLoginAt) url.searchParams.append("lastLoginAt", lastLoginAt );
 
         return await fetch(url, {
             method: "GET",

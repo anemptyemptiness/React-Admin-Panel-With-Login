@@ -110,14 +110,12 @@ const usersController = {
             const {
                 lastLoginAt,
                 email,
-                emailSort,
                 status,
             } = req.query;
 
             return resp.status(200).json({
                 users: await userService.getListByFilter({
                     email: email,
-                    emailSort: emailSort,
                     status: status,
                     lastLoginAt: lastLoginAt,
                 }),

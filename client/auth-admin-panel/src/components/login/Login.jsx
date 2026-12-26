@@ -38,6 +38,7 @@ export function LoginPage() {
       });
 
       setErrorMessage("");
+
       navigate("/admin-panel", {
         replace: true,
       });
