@@ -52,9 +52,9 @@ export function LoginPage() {
 
   return (
     <>
-      <div className="flex flex-col flex-1 items-center justify-center">
-        <div className="flex flex-col justify-center items-center text-[#716A85] w-2/5">
-          <form method="post" className="flex flex-col gap-4 w-2/7">
+      <div className="flex flex-col flex-1 items-center justify-center px-4 py-6">
+        <div className="w-full max-w-sm text-[#716A85]">
+          <form method="post" className="flex flex-col gap-4 w-full">
             <div className="flex flex-col gap-px">
               <span className="text-gray-400 text-xm -mb-1">
                 С возвращением!
@@ -72,12 +72,12 @@ export function LoginPage() {
                   name="email"
                   onChange={(e) => setEmail(e.target.value.trim())}
                   placeholder="example@gmail.com"
-                  className={
+                  className={`w-full min-w-0 ${
                     isError ? "border border-[#e63f3f] rounded-lg p-1" : ""
-                  }
+                  }`}
                 />
               </div>
-              <div className="p-1 mr-1">
+              <div className="p-1 mr-1 shrink-0">
                 <img className="w-4 h-4" src={mailIcon} alt="mail_icon" />
               </div>
             </div>
@@ -90,9 +90,9 @@ export function LoginPage() {
                   name="password"
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="qwerty123456"
-                  className={
+                  className={`w-full min-w-0 ${
                     isError ? "border border-[#e63f3f] rounded-lg p-1" : ""
-                  }
+                  }`}
                 />
               </div>
               <button
@@ -104,14 +104,14 @@ export function LoginPage() {
                 onPointerLeave={hidePassword}
               >
                 <img
-                  className="w-4 h-4"
+                  className="w-4 h-4 shrink-0"
                   src={passwordIcon}
                   alt="password_eye_icon"
                 />
               </button>
             </div>
 
-            <div className="flex items-center justify-between text-[14px] -mt-3">
+            <div className="flex flex-wrap items-center justify-between text-[14px] -mt-3">
               <label className="flex gap-2">
                 <input
                   type="checkbox"
@@ -121,7 +121,7 @@ export function LoginPage() {
               </label>
               <button
                 type="button"
-                className="hover:text-[#4a4092] hover:underline active:scale-95 cursor-pointer text-[#6355C7]"
+                className="flex hover:text-[#4a4092] hover:underline active:scale-95 cursor-pointer text-[#6355C7]"
                 onClick={() => {
                   navigate("/forgot-password", { replace: true });
                 }}
@@ -147,7 +147,7 @@ export function LoginPage() {
             </div>
           </form>
 
-          <div className="flex gap-1">
+          <div className="flex flex-wrap items-center justify-center gap-1">
             <span>Нет аккаунта?</span>
             <button
               type="button"

@@ -68,9 +68,9 @@ export function Registration() {
 
   return (
     <>
-      <div className="flex flex-col flex-1 items-center justify-center">
-        <div className="flex flex-col justify-center items-center text-[#716A85] w-2/5">
-          <form method="post" className="flex flex-col gap-4 w-2/7 max-w-sm">
+      <div className="flex flex-col flex-1 items-center justify-center px-4 py-6">
+        <div className="w-full max-w-sm text-[#716A85]">
+          <form method="post" className="flex flex-col gap-4 w-full">
             <div className="flex items-center gap-1 text-[12px]">
               <div>
                 <img className="w-3 h-3" src={arrowLeft} alt="arrow_left_pic" />
@@ -104,10 +104,10 @@ export function Registration() {
                   name="name"
                   onChange={(e) => setName(e.target.value.trim())}
                   placeholder="Иванов Иван"
-                  className={isError ? errorStyles : ""}
+                  className={`w-full min-w-0 ${isError ? errorStyles : ""}`}
                 />
               </div>
-              <div className="p-1 mr-1">
+              <div className="p-1 mr-1 shrink-0">
                 <img className="w-4 h-4" src={nameIcon} alt="mail_icon" />
               </div>
             </div>
@@ -120,10 +120,10 @@ export function Registration() {
                   name="email"
                   onChange={(e) => setEmail(e.target.value.trim())}
                   placeholder="example@gmail.com"
-                  className={isError ? errorStyles : ""}
+                  className={`w-full min-w-0 ${isError ? errorStyles : ""}`}
                 />
               </div>
-              <div className="p-1 mr-1">
+              <div className="p-1 mr-1 shrink-0">
                 <img className="w-4 h-4" src={mailIcon} alt="mail_icon" />
               </div>
             </div>
@@ -136,7 +136,7 @@ export function Registration() {
                   name="password"
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="qwerty123456"
-                  className={isPasswordMatch ? "" : errorStyles}
+                  className={`w-full min-w-0  ${isPasswordMatch ? "" : errorStyles}`}
                 />
               </div>
               <button
@@ -148,7 +148,7 @@ export function Registration() {
                 onPointerLeave={hidePassword}
               >
                 <img
-                  className="w-4 h-4"
+                  className="w-4 h-4 shrink-0"
                   src={passwordIcon}
                   alt="password_eye_icon"
                 />
@@ -163,7 +163,7 @@ export function Registration() {
                   name="password"
                   onChange={(e) => setConfirmedPassword(e.target.value)}
                   placeholder="qwerty123456"
-                  className={isPasswordMatch ? "" : errorStyles}
+                  className={`w-full min-w-0 ${isPasswordMatch ? "" : errorStyles}`}
                 />
               </div>
               <button
@@ -175,7 +175,7 @@ export function Registration() {
                 onPointerLeave={hidePassword}
               >
                 <img
-                  className="w-4 h-4"
+                  className="w-4 h-4 shrink-0"
                   src={passwordIcon}
                   alt="password_eye_icon"
                 />
