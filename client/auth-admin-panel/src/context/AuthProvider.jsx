@@ -29,21 +29,19 @@ export function AuthProvider({ children }) {
 
   const login = async (credentials) => {
     const resp = await usersAPI.login(credentials);
-    const data = await resp.json();
 
     if (!resp.ok) {
+      const data = await resp.json();
       throw new Error(`error on login: ${data.error}`);
     }
-
-    setUser(data);
   };
 
   const logout = async () => {
     const resp = await usersAPI.logout();
-    const data = await resp.json();
 
     if (!resp.ok) {
-        throw new Error(`error on logout: ${data.error}`);
+      const data = await resp.json();
+      throw new Error(`error on logout: ${data.error}`);
     }
 
     setUser(null);

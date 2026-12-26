@@ -42,7 +42,7 @@ export function LoginPage() {
         replace: true,
       });
     } catch (error) {
-      setErrorMessage(error);
+      setErrorMessage(error.message);
     }
   };
 
@@ -138,9 +138,8 @@ export function LoginPage() {
               )}
               <button
                 type="submit"
-                className={`mt-4 h-10 rounded-lg text-[#FFFFFF] bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] active:scale-95 ${isError ? "cursor-not-allowed" : ""}`}
+                className={`mt-4 h-10 rounded-lg text-[#FFFFFF] bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] active:scale-95 cursor-pointer`}
                 onClick={handleSubmit}
-                disabled={isError}
               >
                 Войти
               </button>

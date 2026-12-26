@@ -6,8 +6,6 @@ export const usersAPI = {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "Access-Control-Allow-Origin": config.VITE_CLIENT_URL,
-                "Access-Control-Allow-Credentials": true,
             },
             credentials: "include",
             body: JSON.stringify(req),
@@ -19,8 +17,6 @@ export const usersAPI = {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
-                "Access-Control-Allow-Origin": config.VITE_CLIENT_URL,
-                "Access-Control-Allow-Credentials": true,
             },
             credentials: "include",
             body: JSON.stringify(req),
