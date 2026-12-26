@@ -36,7 +36,7 @@ export function Approve() {
   }, [email, navigate, successToast, errorToast]);
 
   return (
-    <div className="flex flex-1 flex-col items-center justify-center gap-3">
+    <div className="flex flex-1 flex-col flex-wrap items-center justify-center gap-3">
       {errorMessage ? (
         <>
           <span className="text-red-600 text-sm">{errorMessage}</span>

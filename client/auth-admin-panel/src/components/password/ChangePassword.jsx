@@ -84,8 +84,8 @@ export function ChangePassword() {
 
   return (
     <>
-      <div className="flex flex-col flex-1 items-center justify-center">
-        <div className="flex flex-col justify-center items-center text-[#716A85] w-2/5 gap-8">
+      <div className="flex flex-col flex-1 items-center justify-center px-4 py-6">
+        <div className="w-full max-w-sm text-[#716A85] gap-8">
           <div className="flex flex-col items-center justify-center">
             <span className="text-2xl font-bold text-black">
               Установите новый пароль
@@ -93,7 +93,7 @@ export function ChangePassword() {
             <span>Введите новый пароль и подтвердите его</span>
           </div>
 
-          <div className="flex flex-col gap-4 w-2/7">
+          <div className="flex flex-col gap-4 w-full mt-4">
             <div className={cpElementStyles}>
               <div className="flex flex-col p-1 ml-1 w-full">
                 <span>Пароль</span>
@@ -102,7 +102,7 @@ export function ChangePassword() {
                   name="password"
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder="qwerty123456"
-                  className={isPasswordMatch ? "" : errorStyles}
+                  className={`w-full min-w-0 ${isPasswordMatch ? "" : errorStyles}`}
                 />
               </div>
               <button
@@ -114,7 +114,7 @@ export function ChangePassword() {
                 onPointerLeave={hidePassword}
               >
                 <img
-                  className="w-4 h-4"
+                  className="w-4 h-4 shrink-0"
                   src={passwordIcon}
                   alt="password_eye_icon"
                 />
@@ -129,7 +129,7 @@ export function ChangePassword() {
                   name="password"
                   onChange={(e) => setConfirmedPassword(e.target.value)}
                   placeholder="qwerty123456"
-                  className={isPasswordMatch ? "" : errorStyles}
+                  className={`w-full min-w-0 ${isPasswordMatch ? "" : errorStyles}`}
                 />
               </div>
               <button
@@ -141,7 +141,7 @@ export function ChangePassword() {
                 onPointerLeave={hidePassword}
               >
                 <img
-                  className="w-4 h-4"
+                  className="w-4 h-4 shrink-0"
                   src={passwordIcon}
                   alt="password_eye_icon"
                 />

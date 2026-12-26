@@ -39,9 +39,9 @@ export function ForgotPassword() {
 
   return (
     <>
-      <div className="flex flex-col flex-1 items-center justify-center">
-        <div className="flex flex-col justify-center items-center text-[#716A85] w-2/5 gap-8">
-          <div className="flex flex-col items-center justify-center">
+      <div className="flex flex-col flex-1 items-center justify-center px-4 py-6">
+        <div className="max-w-sm text-[#716A85] w-full gap-8">
+          <div className="flex flex-col items-center justify-center text-center">
             <span className="text-2xl font-bold text-black">
               Восстановление пароля
             </span>
@@ -50,23 +50,23 @@ export function ForgotPassword() {
 
           {!isSent && (
             <>
-              <div className="flex flex-col gap-4 w-2/7">
+              <div className="flex flex-col gap-4 w-full mt-4">
                 <div className="flex items-center justify-between border border-[#D8D2E8] rounded-lg bg-[#FFFFFF] text-[14px]">
                   <div className="flex flex-col p-1 ml-1 w-full">
                     <span>E-mail</span>
                     <input
                       type="text"
                       name="email"
-                      className={
+                      className={`w-full min-w-0 ${
                         !canSend
                           ? "border border-[#e63f3f] rounded-lg p-0.5 focus:outline-none focus:border-[#e63f3f]"
                           : "p-0.5"
-                      }
+                      }`}
                       onChange={(e) => setEmail(e.target.value.trim())}
                       placeholder="example@gmail.com"
                     />
                   </div>
-                  <div className="p-1 mr-1">
+                  <div className="p-1 mr-1 shrink-0">
                     <img className="w-4 h-4" src={mailIcon} alt="mail_icon" />
                   </div>
                 </div>
@@ -109,7 +109,7 @@ export function ForgotPassword() {
               </div>
             </>
           )}
-          {(isSent && !isError) && (
+          {isSent && !isError && (
             <span className="text-center text-green-600">
               Письмо успешно отправлено, проверьте ваш почтовый ящик!
             </span>
