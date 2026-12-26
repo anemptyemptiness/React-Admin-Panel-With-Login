@@ -125,7 +125,9 @@ const userService = {
     },
 
     async getById(id) {
-        return await db.orm.public.Users.first({
+        return await db.orm.public.Users.
+        select("id", "email", "name", "status", "lastLoginAt").
+        first({
             id: id,
         });
     },
