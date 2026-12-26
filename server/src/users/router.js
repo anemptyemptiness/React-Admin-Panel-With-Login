@@ -16,6 +16,7 @@ usersRouter.delete("/unverified", checkAccess, usersController.deleteUnverified)
 usersRouter.post("/forgot-password", usersController.forgotPassword);
 usersRouter.post("/change-password", usersController.changePassword);
 usersRouter.get("/email-by-crypt-token/:token", usersController.getEmailByCryptToken)
+usersRouter.get("/me", usersController.getMe)
 
 module.exports = {
     usersRouter: usersRouter,

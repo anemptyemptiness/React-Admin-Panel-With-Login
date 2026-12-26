@@ -59,11 +59,14 @@ const usersController = {
 
     async logout(req, resp) {
         try {
-            const email = req.session.email;
+            const userId = req.session.userId;
+            if (!userId) return resp.status(401).json({
+                error: "invalid session",
+            });
 
-            const user = await userService.getByEmail(email);            
-            if (!user) return resp.status(400).json({
-                error: "invalid email",
+            const user = await userService.getById(userId);            
+            if (!user) return resp.status(40).json({
+                error: "invalid user",
             });
 
             req.session.destroy();
@@ -107,12 +110,14 @@ const usersController = {
             const {
                 lastLoginAt,
                 email,
+                emailSort,
                 status,
             } = req.query;
 
             return resp.status(200).json({
                 users: await userService.getListByFilter({
                     email: email,
+                    emailSort: emailSort,
                     status: status,
                     lastLoginAt: lastLoginAt,
                 }),
@@ -252,6 +257,28 @@ const usersController = {
         } catch (error) {
             return resp.status(500).json({
                 error: error.message
+            });
+        }
+    },
+
+    async getMe(req, resp) {
+        try {
+            if (!req.session) return resp.status(401).json({
+                error: "invalid session",
+            });
+            if (!req.session.userId) return resp.status(401).json({
+                error: "invalid session",
+            });
+
+            const user = await userService.getById(req.session.userId);
+            if (!user) return resp.status(401).json({
+                error: "invalid user",
+            });
+
+            return resp.status(200).json(user);
+        } catch (error) {
+            return resp.status(500).json({
+                error: error.message,
             });
         }
     },

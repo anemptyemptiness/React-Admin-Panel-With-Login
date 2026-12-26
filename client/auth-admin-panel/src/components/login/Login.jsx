@@ -2,18 +2,20 @@ import mailIcon from "../../assets/mail-icon.png";
 import eyeClosed from "../../assets/eye-closed.png";
 import eyeOpened from "../../assets/eye-opened.png";
 import errorIcon from "../../assets/error-icon.png";
-import { usersAPI } from "../../api/users";
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { useAuth } from "../../hooks/useAuth";
 
 export function LoginPage() {
   const [passwordIcon, setPasswordIcon] = useState(eyeClosed);
   const [isPasswordHidden, setIsPasswordHidden] = useState(true);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
-  const [isError, setIsError] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
+  const { login } = useAuth();
   const navigate = useNavigate();
+  const isError = errorMessage.length > 0;
 
   const showPassword = () => {
     setPasswordIcon(eyeOpened);
@@ -29,24 +31,18 @@ export function LoginPage() {
     e.preventDefault();
 
     try {
-      const resp = await usersAPI.login({
+      await login({
         email: email,
         password: password,
         rememberMe: rememberMe,
       });
-      
-      if (resp.status >= 400) {
-        setIsError(true);
-        return;
-      }
 
-      setIsError(false);
-
+      setErrorMessage("");
       navigate("/admin-panel", {
         replace: true,
       });
-    } catch {
-      setIsError(true);
+    } catch (error) {
+      setErrorMessage(error);
     }
   };
 

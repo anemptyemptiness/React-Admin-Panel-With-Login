@@ -43,6 +43,7 @@ const userService = {
             where(
                 (filter.status ? (u) => u.status.eq(filter.status) : {})
             ).
+            orderBy((u) => filter.emailSort === "1" ? u.email.asc() : u.email.desc()).
             orderBy((u) => filter.lastLoginAt === "1" ? u.lastLoginAt.asc() : u.lastLoginAt.desc()).
             select("id", "email", "name", "status", "lastLoginAt").
             all();
@@ -73,7 +74,7 @@ const userService = {
             ).
             where(
                 (u) => u.status.eq(UserStatuses.BLOCKED),
-            )
+            ).
             updateAll({
                 status: UserStatuses.ACTIVE,
             });

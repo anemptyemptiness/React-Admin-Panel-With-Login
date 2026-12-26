@@ -6,8 +6,31 @@ export const usersAPI = {
             method: "POST",
             headers: {
                 "Content-Type": "application/json",
+                "Access-Control-Allow-Origin": config.VITE_CLIENT_URL,
+                "Access-Control-Allow-Credentials": true,
             },
+            credentials: "include",
             body: JSON.stringify(req),
+        });
+    },
+
+    async logout(req) {
+        return await fetch(config.VITE_SERVER_URL + "/logout", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                "Access-Control-Allow-Origin": config.VITE_CLIENT_URL,
+                "Access-Control-Allow-Credentials": true,
+            },
+            credentials: "include",
+            body: JSON.stringify(req),
+        });
+    },
+
+    async me() {
+        return await fetch(config.VITE_SERVER_URL + "/me", {
+            method: "GET",
+            credentials: "include",
         });
     },
 
@@ -45,5 +68,18 @@ export const usersAPI = {
         return await fetch(config.VITE_SERVER_URL + `/email-by-crypt-token/${token}`, {
             method: "GET",
         })
+    },
+
+    async getUsersByFilter({ email, emailSort, status, lastLoginAt }) {
+        const url = new URL(config.VITE_SERVER_URL + "/");
+        url.searchParams.append("email", email);
+        url.searchParams.append("emailSort", emailSort);
+        url.searchParams.append("status", status);
+        url.searchParams.append("lastLoginAt", lastLoginAt );
+
+        return await fetch(url, {
+            method: "GET",
+            credentials: 'include',
+        });
     },
 };
