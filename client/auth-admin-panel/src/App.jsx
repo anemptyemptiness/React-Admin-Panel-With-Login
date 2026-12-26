@@ -1,7 +1,7 @@
 import "./App.css";
+import { BrowserRouter, Routes, Route } from "react-router";
 import { MainHeader } from "./components/Main/Header";
 import { AdminPanel } from "./components/AdminPanel/AdminPanel";
-import { BrowserRouter, Routes, Route } from "react-router";
 import { Registration } from "./components/Registration/Registration";
 import { LoginPage } from "./components/Login/Login";
 import { ForgotPassword } from "./components/Password/ForgotPassword";
