@@ -215,9 +215,9 @@ export function AdminPanel() {
 
   return (
     <>
-      <div className="flex flex-1 flex-col w-full max-w-3/5 mx-auto overflow-auto">
-        <div className="flex items-center justify-between mb-3">
-          <div className="flex gap-2">
+      <div className="flex flex-col w-full min-w-0 max-w-7xl mx-auto overflow-auto px-4 py-6">
+        <div className="flex flex-wrap w-full justify-between mb-3 gap-2">
+          <div className="flex flex-wrap gap-2">
             <BlockButton
               blockUsers={handleBlock}
               disabled={!selectedEmails.length || isBlocking}

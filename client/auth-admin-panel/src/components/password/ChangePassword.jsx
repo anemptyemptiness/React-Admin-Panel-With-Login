@@ -80,13 +80,13 @@ export function ChangePassword() {
     };
 
     getUserByCryptToken(token);
-  });
+  }, [token]);
 
   return (
     <>
       <div className="flex flex-col flex-1 items-center justify-center px-4 py-6">
         <div className="w-full max-w-sm text-[#716A85] gap-8">
-          <div className="flex flex-col items-center justify-center">
+          <div className="flex flex-col items-center text-center justify-center">
             <span className="text-2xl font-bold text-black">
               Установите новый пароль
             </span>

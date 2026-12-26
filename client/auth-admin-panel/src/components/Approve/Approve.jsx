@@ -26,6 +26,7 @@ export function Approve() {
         }
 
         successToast("Верификация прошла успешно! Ваша учётная запись создана")
+        navigate("/", { replace: true });
       } catch (error) {
         errorToast("Что-то пошло не так...");
         setErrorMessage(error.message);
@@ -36,7 +37,7 @@ export function Approve() {
   }, [email, navigate, successToast, errorToast]);
 
   return (
-    <div className="flex flex-1 flex-col flex-wrap items-center justify-center gap-3">
+    <div className="flex flex-1 flex-col items-center justify-center gap-3 px-4 py-6 text-center">
       {errorMessage ? (
         <>
           <span className="text-red-600 text-sm">{errorMessage}</span>

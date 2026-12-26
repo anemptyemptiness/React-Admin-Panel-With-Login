@@ -89,7 +89,7 @@ export function ForgotPassword() {
                     </>
                   )}
                 </div>
-                <div className="flex flex-col w-full">
+                <div className="flex flex-col min-w-0">
                   <button
                     className={`h-8 rounded-lg text-[#FFFFFF] font-medium bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] active:scale-95 ${canSend ? "" : "cursor-not-allowed"}`}
                     onClick={handleForgotPassword}
@@ -110,9 +110,11 @@ export function ForgotPassword() {
             </>
           )}
           {isSent && !isError && (
-            <span className="text-center text-green-600">
-              Письмо успешно отправлено, проверьте ваш почтовый ящик!
-            </span>
+            <div className="text-center">
+              <span className="text-green-600">
+                Письмо успешно отправлено, проверьте ваш почтовый ящик!
+              </span>
+            </div>
           )}
         </div>
       </div>
