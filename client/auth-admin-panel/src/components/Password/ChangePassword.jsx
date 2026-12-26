@@ -68,7 +68,7 @@ export function ChangePassword() {
         const respData = await resp.json();
 
         if (!resp.ok) {
-          setErrorMessage(respData.message);
+          setErrorMessage(respData.error);
           return;
         }
 

@@ -24,7 +24,7 @@ export function ForgotPassword() {
       if (!resp.ok) {
         const respData = await resp.json();
         errorToast("Что-то пошло не так...");
-        setErrorMessage(respData.message);
+        setErrorMessage(respData.error);
         return;
       }
 

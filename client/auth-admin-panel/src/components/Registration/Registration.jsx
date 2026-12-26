@@ -38,7 +38,8 @@ export function Registration() {
   const isPasswordMatch =
     password === confirmedPassword &&
     password.length != 0;
-  const isError = name.length === 0 || email.length === 0 || !isPasswordMatch || errorMessage;
+    const isFormInvalid = !name || !email || !isPasswordMatch;
+    const isError = isFormInvalid || !!errorMessage;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
@@ -197,7 +198,7 @@ export function Registration() {
                 type="submit"
                 className={`mt-4 h-10 rounded-lg text-[#FFFFFF] bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] active:scale-95 ${isError ? "cursor-not-allowed" : ""}`}
                 onClick={handleSubmit}
-                disabled={isError}
+                disabled={isFormInvalid}
               >
                 Зарегистрироваться
               </button>
