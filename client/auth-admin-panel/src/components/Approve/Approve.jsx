@@ -1,12 +1,15 @@
 import { useEffect, useState, useRef } from "react";
 import { useParams, useNavigate } from "react-router";
 import { usersAPI } from "../../api/users";
+import { toast } from "sonner";
 
 export function Approve() {
   const { email } = useParams();
   const navigate = useNavigate();
   const [errorMessage, setErrorMessage] = useState("");
   const requestedEmail = useRef(null);
+  const errorToast = toast.error;
+  const successToast = toast.success; 
 
   useEffect(() => {
     if (requestedEmail.current === email) return;
@@ -18,17 +21,19 @@ export function Approve() {
 
         if (!resp.ok) {
           const data = await resp.json();
+          errorToast("Что-то пошло не так...");
           throw new Error(data.error);
         }
 
-        navigate("/admin-panel", { replace: true });
+        successToast("Верификация прошла успешно! Ваша учётная запись создана")
       } catch (error) {
+        errorToast("Что-то пошло не так...");
         setErrorMessage(error.message);
       }
     };
 
     approve();
-  }, [email, navigate]);
+  }, [email, navigate, successToast, errorToast]);
 
   return (
     <div className="flex flex-1 flex-col items-center justify-center gap-3">

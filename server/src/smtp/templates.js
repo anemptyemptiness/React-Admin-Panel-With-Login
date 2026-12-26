@@ -1,12 +1,12 @@
 const { config } = require("../config");
 
-const getRegistrationTemplate = (email) => {
-    return `Спасибо за регистрацию в нашем сервисе task5-itransition! Для подтверждения регистрации перейдите по ссылке: ${config.CLIENT_URL}/approve/${encodeURIComponent(email)}
+const getRegistrationTemplate = (token) => {
+    return `Спасибо за регистрацию в нашем сервисе task5-itransition! Для подтверждения регистрации перейдите по ссылке: ${config.CLIENT_URL}/approve/${token}
     `;
 }
 
-const getForgotPasswordTemplate = (encryptedEmail) => {
-    return `Для восстановления пароля перейдите по ссылке: ${config.CLIENT_URL}/change-password/${encryptedEmail}`;
+const getForgotPasswordTemplate = (token) => {
+    return `Для восстановления пароля перейдите по ссылке: ${config.CLIENT_URL}/change-password/${token}`;
 }
 
 const getChangedPasswordTemplate = () => {

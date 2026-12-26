@@ -93,8 +93,16 @@ const usersController = {
 
     async approve(req, resp) {
         try {
-            const email = req.params.email;
-            
+            const token = req.params.token;
+            if (!token) return resp.status(400).json({
+                error: "invalid token",
+            });
+
+            const email = decryptEmail(token);
+            if (!email) return resp.status(400).json({
+                error: "invalid token",
+            });
+
             const user = await userService.getByEmail(email);
             if (!user) return resp.status(400).json({
                 error: "invalid email",

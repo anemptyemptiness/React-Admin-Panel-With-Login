@@ -1,5 +1,6 @@
 import "./App.css";
 import { BrowserRouter, Routes, Route } from "react-router";
+import { Toaster } from "sonner";
 import { MainHeader } from "./components/Main/Header";
 import { AdminPanel } from "./components/AdminPanel/AdminPanel";
 import { Registration } from "./components/Registration/Registration";
@@ -13,6 +14,7 @@ import { ProtectedRoute } from "./components/ProtectedRoute/ProtectedRoute";
 export default function App() {
   return (
     <>
+      <Toaster />
       <AuthProvider>
         <div className="flex flex-col min-h-dvh w-full">
           <MainHeader />

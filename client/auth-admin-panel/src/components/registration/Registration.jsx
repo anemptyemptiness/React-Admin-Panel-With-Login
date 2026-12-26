@@ -7,6 +7,7 @@ import arrowLeft from "../../assets/arrow-left.png";
 import { usersAPI } from "../../api/users";
 import { useState } from "react";
 import { useNavigate } from "react-router";
+import { toast } from "sonner";
 
 export function Registration() {
   const [passwordIcon, setPasswordIcon] = useState(eyeClosed);
@@ -17,6 +18,8 @@ export function Registration() {
   const [confirmedPassword, setConfirmedPassword] = useState("");
   const [errorMessage, setErrorMessage] = useState("");
   const navigate = useNavigate();
+  const errorToast = toast.error;
+  const successToast = toast.success;
 
   const showPassword = () => {
     setPasswordIcon(eyeOpened);
@@ -49,14 +52,15 @@ export function Registration() {
       
       if (!resp.ok) {
         const respData = await resp.json();
+        errorToast("Что-то пошло не так...");
         setErrorMessage(respData.error);
         return;
       }
-
-      navigate("/admin-panel", {
-        replace: true,
-      });
+      
+      navigate("/", { replace: true });
+      successToast("Регистрация прошла успешно! Вам на почту отправлено письмо с дальнейшими шагами");
     } catch (error) {
+      errorToast("Что-то пошло не так...");
       setErrorMessage(error);
       return;
     }
@@ -66,7 +70,7 @@ export function Registration() {
     <>
       <div className="flex flex-col flex-1 items-center justify-center">
         <div className="flex flex-col justify-center items-center text-[#716A85] w-2/5">
-          <form method="post" className="flex flex-col gap-4 w-2/7">
+          <form method="post" className="flex flex-col gap-4 w-2/7 max-w-sm">
             <div className="flex items-center gap-1 text-[12px]">
               <div>
                 <img className="w-3 h-3" src={arrowLeft} alt="arrow_left_pic" />

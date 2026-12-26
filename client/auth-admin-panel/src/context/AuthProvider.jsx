@@ -55,8 +55,14 @@ export function AuthProvider({ children }) {
     setUser(null);
   };
 
+  const invalidateSession = () => {
+    setUser(null);
+  };
+
   return (
-    <AuthContext.Provider value={{ user, isLoading, login, logout }}>
+    <AuthContext.Provider
+      value={{ user, isLoading, login, logout, invalidateSession }}
+    >
       {children}
     </AuthContext.Provider>
   );

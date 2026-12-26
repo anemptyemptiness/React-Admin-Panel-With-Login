@@ -19,10 +19,12 @@ const userService = {
         });
 
         try {
+            const encryptedEmail = encryptEmail(email);
+
             void smtp.sendMail(
                 user.email,
                 "Task 5 itransition: Подтверждение регистрации",
-                getRegistrationTemplate(user.email),
+                getRegistrationTemplate(encryptedEmail),
             );
         } catch {}
     },

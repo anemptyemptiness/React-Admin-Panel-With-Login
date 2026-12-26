@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useNavigate } from "react-router";
+import { toast } from "sonner";
 import { BlockButton } from "./Toolbar/BlockButton";
 import { DeleteButton } from "./Toolbar/DeleteButton";
 import { DeleteUnverifiedButton } from "./Toolbar/DeleteUnverifiedButton";
@@ -21,6 +22,9 @@ export function AdminPanel() {
   const [isDeletingUnverified, setIsDeletingUnverified] = useState(false);
   const [errorMessage, setErrorMessage] = useState("");
   const navigate = useNavigate();
+
+  const errorToast = toast.error;
+  const successToast = toast.success;
 
   useEffect(() => {
     const getUsers = async () => {
@@ -101,12 +105,15 @@ export function AdminPanel() {
 
       if (!resp.ok) {
         const data = await resp.json();
+        errorToast("Что-то пошло не так...");
         throw new Error(data.error);
       }
 
       setCheckedIds([]);
       setReloadVersion((prev) => prev + 1);
+      successToast("Пользователи успешно заблокированы");
     } catch (error) {
+      errorToast("Что-то пошло не так...");
       setErrorMessage(error.message);
     } finally {
       setIsBlocking(false);
@@ -129,12 +136,15 @@ export function AdminPanel() {
 
       if (!resp.ok) {
         const data = await resp.json();
+        errorToast("Что-то пошло не так...");
         throw new Error(data.error);
       }
 
       setCheckedIds([]);
       setReloadVersion((prev) => prev + 1);
+      successToast("Пользователи успешно разблокированы");
     } catch (error) {
+      errorToast("Что-то пошло не так...");
       setErrorMessage(error.message);
     } finally {
       setIsUnblocking(false);
@@ -157,12 +167,15 @@ export function AdminPanel() {
 
       if (!resp.ok) {
         const data = await resp.json();
+        errorToast("Что-то пошло не так...");
         throw new Error(data.error);
       }
 
       setCheckedIds([]);
       setReloadVersion((prev) => prev + 1);
+      successToast("Пользователи успешно удалены");
     } catch (error) {
+      errorToast("Что-то пошло не так...");
       setErrorMessage(error.message);
     } finally {
       setIsDeleting(false);
@@ -185,12 +198,15 @@ export function AdminPanel() {
 
       if (!resp.ok) {
         const data = await resp.json();
+        errorToast("Что-то пошло не так...");
         throw new Error(data.error);
       }
 
       setCheckedIds([]);
       setReloadVersion((prev) => prev + 1);
+      successToast("Неверифицированные пользователи успешно удалены");
     } catch (error) {
+      errorToast("Что-то пошло не так...");
       setErrorMessage(error.message);
     } finally {
       setIsDeletingUnverified(false);

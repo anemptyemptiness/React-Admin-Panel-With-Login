@@ -5,6 +5,7 @@ import { useState } from "react";
 import { usersAPI } from "../../api/users";
 import { useNavigate, useParams } from "react-router";
 import { useEffect } from "react";
+import { toast } from "sonner";
 
 export function ChangePassword() {
   const [passwordIcon, setPasswordIcon] = useState(eyeClosed);
@@ -16,6 +17,8 @@ export function ChangePassword() {
   const [isSent, setIsSent] = useState(false);
   const { token } = useParams();
   const navigate = useNavigate();
+  const errorToast = toast.error;
+  const successToast = toast.success;
 
   const cpElementStyles =
     "flex items-center justify-between border border-[#D8D2E8] rounded-lg bg-[#FFFFFF] text-[14px]";
@@ -45,11 +48,14 @@ export function ChangePassword() {
       if (!resp.ok) {
         const respData = await resp.json();
         setErrorMessage(respData.message);
+        errorToast("Что-то пошло не так...");
         return;
       }
 
       setIsSent(true);
+      successToast("Пароль успешно изменён!");
     } catch (error) {
+      errorToast("Что-то пошло не так...");
       setErrorMessage(error);
       return;
     }
@@ -75,8 +81,6 @@ export function ChangePassword() {
 
     getUserByCryptToken(token);
   });
-
-  console.log(token, email);
 
   return (
     <>

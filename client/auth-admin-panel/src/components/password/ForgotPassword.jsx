@@ -3,6 +3,7 @@ import errorIcon from "../../assets/error-icon.png";
 import { useState } from "react";
 import { usersAPI } from "../../api/users";
 import { useNavigate } from "react-router";
+import { toast } from "sonner";
 
 export function ForgotPassword() {
   const [email, setEmail] = useState("");
@@ -11,6 +12,8 @@ export function ForgotPassword() {
   const canSend = email.length > 0;
   const isError = errorMessage.length > 0;
   const navigate = useNavigate();
+  const errorToast = toast.error;
+  const successToast = toast.success;
 
   const handleForgotPassword = async () => {
     try {
@@ -20,12 +23,15 @@ export function ForgotPassword() {
 
       if (!resp.ok) {
         const respData = await resp.json();
+        errorToast("Что-то пошло не так...");
         setErrorMessage(respData.message);
         return;
       }
 
       setIsSent(true);
+      successToast("На ваш почтовый ящик было отправлено письмо с дальнейшими шагами");
     } catch (error) {
+      errorToast("Что-то пошло не так...");
       setErrorMessage(error);
       return;
     }
