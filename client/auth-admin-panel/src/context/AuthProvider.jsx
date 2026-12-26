@@ -11,7 +11,7 @@ export function AuthProvider({ children }) {
       try {
         const resp = await usersAPI.me();
 
-        if (resp) {
+        if (resp.ok) {
           const data = await resp.json();
           setUser(data);
         } else {
@@ -34,6 +34,14 @@ export function AuthProvider({ children }) {
       const data = await resp.json();
       throw new Error(`error on login: ${data.error}`);
     }
+
+    const meResp = await usersAPI.me();
+
+    if (!meResp.ok) {
+      throw new Error("Ошибка получения пользователя");
+    }
+
+    setUser(await meResp.json());
   };
 
   const logout = async () => {

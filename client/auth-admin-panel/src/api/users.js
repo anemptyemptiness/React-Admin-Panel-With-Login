@@ -78,4 +78,54 @@ export const usersAPI = {
             credentials: 'include',
         });
     },
+
+    async approve(email) {
+        return await fetch(
+            config.VITE_SERVER_URL + `/approve/${encodeURIComponent(email)}`,
+            {
+                method: "GET",
+                credentials: "include",
+            }
+        );
+    },
+
+    async block(emails) {
+        return await fetch(config.VITE_SERVER_URL + "/block", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            credentials: "include",
+            body: JSON.stringify({ emails }),
+        });
+    },
+
+    async unblock(emails) {
+        return await fetch(config.VITE_SERVER_URL + "/unblock", {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            credentials: "include",
+            body: JSON.stringify({ emails }),
+        });
+    },
+
+    async delete(emails) {
+        return await fetch(config.VITE_SERVER_URL + "/", {
+            method: "DELETE",
+            headers: {
+                "Content-Type": "application/json",
+            },
+            credentials: "include",
+            body: JSON.stringify({ emails }),
+        });
+    },
+
+    async deleteUnverified() {
+        return await fetch(config.VITE_SERVER_URL + "/unverified", {
+            method: "DELETE",
+            credentials: "include",
+        });
+    },
 };

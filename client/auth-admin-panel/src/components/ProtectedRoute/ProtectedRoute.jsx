@@ -8,5 +8,9 @@ export function ProtectedRoute() {
     return <div>Проверка авторизации...</div>;
   }
 
-  return user.email ? <Outlet /> : <Navigate to="/" replace />;
+  return user?.email && user.status !== "blocked" ? (
+    <Outlet />
+  ) : (
+    <Navigate to="/" replace />
+  );
 }

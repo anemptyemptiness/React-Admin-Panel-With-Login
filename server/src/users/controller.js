@@ -65,17 +65,25 @@ const usersController = {
             });
 
             const user = await userService.getById(userId);            
-            if (!user) return resp.status(40).json({
+            if (!user) return resp.status(401).json({
                 error: "invalid user",
             });
 
-            req.session.destroy();
-            resp.clearCookie(req.sessionID, {
-                httpOnly: true,
-                secure: req.secure || false,
-            })
+            return req.session.destroy((error) => {
+                if (error) {
+                    return resp.status(500).json({
+                        error: error.message,
+                    });
+                }
 
-            return resp.status(200).json();
+                resp.clearCookie("connect.sid", {
+                    path: "/",
+                    httpOnly: true,
+                    secure: req.secure || false,
+                });
+
+                return resp.status(200).json();
+            });
         } catch (error) {
             return resp.status(500).json({
                 error: error.message,

@@ -6,6 +6,7 @@ import { Registration } from "./components/Registration/Registration";
 import { LoginPage } from "./components/Login/Login";
 import { ForgotPassword } from "./components/Password/ForgotPassword";
 import { ChangePassword } from "./components/Password/ChangePassword";
+import { Approve } from "./components/Approve/Approve";
 import { AuthProvider } from "./context/AuthProvider";
 import { ProtectedRoute } from "./components/ProtectedRoute/ProtectedRoute";
 
@@ -29,6 +30,7 @@ export default function App() {
                 path="change-password/:token"
                 element={<ChangePassword />}
               />
+              <Route path="approve/:email" element={<Approve />} />
             </Routes>
           </BrowserRouter>
         </div>

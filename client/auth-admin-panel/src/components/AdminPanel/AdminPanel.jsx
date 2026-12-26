@@ -13,8 +13,13 @@ import { LogoutButton } from "./Toolbar/LogoutButton";
 export function AdminPanel() {
   const [users, setUsers] = useState([]);
   const [emailFilter, setEmailFilter] = useState("");
-  const [statusFilter, setStatusFilter] = useState("");
   const [lastLoginAtFilter, setLastLoginAtFilter] = useState("1");
+  const [reloadVersion, setReloadVersion] = useState(0);
+  const [isBlocking, setIsBlocking] = useState(false);
+  const [isUnblocking, setIsUnblocking] = useState(false);
+  const [isDeleting, setIsDeleting] = useState(false);
+  const [isDeletingUnverified, setIsDeletingUnverified] = useState(false);
+  const [errorMessage, setErrorMessage] = useState("");
   const navigate = useNavigate();
 
   useEffect(() => {
@@ -22,7 +27,6 @@ export function AdminPanel() {
       try {
         const resp = await usersAPI.getUsersByFilter({
           email: emailFilter,
-          statusFilter: statusFilter,
           lastLoginAt: lastLoginAtFilter,
         });
         const respData = await resp.json();
@@ -40,7 +44,11 @@ export function AdminPanel() {
     };
 
     getUsers();
-  }, [emailFilter, statusFilter, lastLoginAtFilter, navigate]);
+  }, [
+    emailFilter,
+    lastLoginAtFilter, 
+    reloadVersion,
+    navigate]);
 
   let items = [];
   for (const user of users) {
@@ -56,6 +64,10 @@ export function AdminPanel() {
 
   const [checkedIds, setCheckedIds] = useState([]);
   const isAllChecked = items.length > 0 && checkedIds.length === items.length;
+
+  const selectedEmails = items
+    .filter((item) => checkedIds.includes(item.id))
+    .map((item) => item.email);
 
   const handleCheckAll = (event) => {
     if (event.target.checked) {
@@ -73,23 +85,150 @@ export function AdminPanel() {
     );
   };
 
+  const handleBlock = async () => {
+    if (!selectedEmails.length || isBlocking) return;
+
+    setIsBlocking(true);
+    setErrorMessage("");
+
+    try {
+      const resp = await usersAPI.block(selectedEmails);
+
+      if (resp.status === 401 || resp.status === 403) {
+        navigate("/", { replace: true });
+        return;
+      }
+
+      if (!resp.ok) {
+        const data = await resp.json();
+        throw new Error(data.error);
+      }
+
+      setCheckedIds([]);
+      setReloadVersion((prev) => prev + 1);
+    } catch (error) {
+      setErrorMessage(error.message);
+    } finally {
+      setIsBlocking(false);
+    }
+  };
+
+  const handleUnblock = async () => {
+    if (!selectedEmails.length || isUnblocking) return;
+
+    setIsUnblocking(true);
+    setErrorMessage("");
+
+    try {
+      const resp = await usersAPI.unblock(selectedEmails);
+
+      if (resp.status === 401 || resp.status === 403) {
+        navigate("/", { replace: true });
+        return;
+      }
+
+      if (!resp.ok) {
+        const data = await resp.json();
+        throw new Error(data.error);
+      }
+
+      setCheckedIds([]);
+      setReloadVersion((prev) => prev + 1);
+    } catch (error) {
+      setErrorMessage(error.message);
+    } finally {
+      setIsUnblocking(false);
+    }
+  };
+
+  const handleDelete = async () => {
+    if (!selectedEmails.length || isDeleting) return;
+
+    setIsDeleting(true);
+    setErrorMessage("");
+
+    try {
+      const resp = await usersAPI.delete(selectedEmails);
+
+      if (resp.status === 401 || resp.status === 403) {
+        navigate("/", { replace: true });
+        return;
+      }
+
+      if (!resp.ok) {
+        const data = await resp.json();
+        throw new Error(data.error);
+      }
+
+      setCheckedIds([]);
+      setReloadVersion((prev) => prev + 1);
+    } catch (error) {
+      setErrorMessage(error.message);
+    } finally {
+      setIsDeleting(false);
+    }
+  };
+
+  const handleDeleteUnverified = async () => {
+    if (isDeletingUnverified) return;
+
+    setIsDeletingUnverified(true);
+    setErrorMessage("");
+
+    try {
+      const resp = await usersAPI.deleteUnverified();
+
+      if (resp.status === 401 || resp.status === 403) {
+        navigate("/", { replace: true });
+        return;
+      }
+
+      if (!resp.ok) {
+        const data = await resp.json();
+        throw new Error(data.error);
+      }
+
+      setCheckedIds([]);
+      setReloadVersion((prev) => prev + 1);
+    } catch (error) {
+      setErrorMessage(error.message);
+    } finally {
+      setIsDeletingUnverified(false);
+    }
+  };
+
   return (
     <>
       <div className="flex flex-1 flex-col w-full max-w-3/5 mx-auto overflow-auto">
         <div className="flex items-center justify-between mb-3">
           <div className="flex gap-2">
-            <BlockButton />
-            <UnblockButton />
-            <DeleteButton />
-            <DeleteUnverifiedButton />
+            <BlockButton
+              blockUsers={handleBlock}
+              disabled={!selectedEmails.length || isBlocking}
+            />
+            <UnblockButton
+              unblockUsers={handleUnblock}
+              disabled={!selectedEmails.length || isUnblocking}
+            />
+            <DeleteButton
+              deleteUsers={handleDelete}
+              disabled={!selectedEmails.length || isDeleting}
+            />
+            <DeleteUnverifiedButton
+              deleteUnverifiedUsers={handleDeleteUnverified}
+              disabled={isDeletingUnverified}
+            />
             <SearchInput setEmailFilter={setEmailFilter} />
           </div>
           <div className="flex">
-            <LogoutButton />
+            <LogoutButton setErrorMessage={setErrorMessage} />
           </div>
         </div>
 
         <div className="overflow-x-auto rounded-xl border border-[#D8D2E8] bg-white">
+          {errorMessage && (
+            <p className="text-sm text-red-700">{errorMessage}</p>
+          )}
           <table className="w-full min-w-180 border-collapse text-left text-sm">
             <TableHeader
               isAllChecked={isAllChecked}
