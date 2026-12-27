@@ -16,7 +16,7 @@ export function TableHeader({
           <th className="p-4 w-12">
             <input
               type="checkbox"
-              className="cursor-pointer active:scale-95"
+              className="cursor-pointer"
               checked={isAllChecked}
               onChange={handleCheckAll}
             />
@@ -38,7 +38,7 @@ export function TableHeader({
                 alt="arrow_up_down_icon"
               />
               <button
-                className="cursor-pointer active:scale-90"
+                className="cursor-pointer"
                 onClick={() => {
                   setLastLoginAtArrowIcon((prevIcon) => {
                     return prevIcon === arrowUpIcon

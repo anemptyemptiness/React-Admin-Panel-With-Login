@@ -107,7 +107,7 @@ export function ChangePassword() {
               </div>
               <button
                 type="button"
-                className="p-1 mr-1 active:scale-95 cursor-pointer"
+                className="p-1 mr-1 cursor-pointer"
                 onPointerCancel={hidePassword}
                 onPointerDown={showPassword}
                 onPointerUp={hidePassword}
@@ -134,7 +134,7 @@ export function ChangePassword() {
               </div>
               <button
                 type="button"
-                className="p-1 mr-1 active:scale-95 cursor-pointer"
+                className="p-1 mr-1 cursor-pointer"
                 onPointerCancel={hidePassword}
                 onPointerDown={showPassword}
                 onPointerUp={hidePassword}
@@ -164,7 +164,7 @@ export function ChangePassword() {
               {!isSent && (
                 <>
                   <button
-                    className={`h-8 rounded-lg text-[#FFFFFF] font-medium bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] active:scale-95 ${isError ? "cursor-not-allowed" : "cursor-pointer"}`}
+                    className={`h-8 rounded-lg text-[#FFFFFF] font-medium bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] ${isError ? "cursor-not-allowed" : "cursor-pointer"}`}
                     onClick={handleChangePassword}
                     disabled={isError}
                   >
@@ -180,7 +180,7 @@ export function ChangePassword() {
                 </>
               )}
               <button
-                className="h-8 text-[#6355C7] hover:text-[#5042AE] active:scale-95 underline cursor-pointer"
+                className="h-8 text-[#6355C7] hover:text-[#5042AE] underline cursor-pointer"
                 onClick={() => {
                   navigate("/", { replace: true });
                 }}

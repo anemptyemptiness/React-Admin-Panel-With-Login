@@ -97,7 +97,7 @@ export function LoginPage() {
               </div>
               <button
                 type="button"
-                className="p-1 mr-1 active:scale-95 cursor-pointer"
+                className="p-1 mr-1 cursor-pointer"
                 onPointerCancel={hidePassword}
                 onPointerDown={showPassword}
                 onPointerUp={hidePassword}
@@ -121,7 +121,7 @@ export function LoginPage() {
               </label>
               <button
                 type="button"
-                className="flex hover:text-[#4a4092] hover:underline active:scale-95 cursor-pointer text-[#6355C7]"
+                className="flex hover:text-[#4a4092] hover:underline cursor-pointer text-[#6355C7]"
                 onClick={() => {
                   navigate("/forgot-password", { replace: true });
                 }}
@@ -139,7 +139,7 @@ export function LoginPage() {
               )}
               <button
                 type="submit"
-                className={`mt-4 h-10 rounded-lg text-[#FFFFFF] bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] active:scale-95 cursor-pointer`}
+                className={`mt-4 h-10 rounded-lg text-[#FFFFFF] bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] cursor-pointer`}
                 onClick={handleSubmit}
               >
                 Войти
@@ -151,7 +151,7 @@ export function LoginPage() {
             <span>Нет аккаунта?</span>
             <button
               type="button"
-              className="text-[#6355C7] hover:text-[#4a4092] active:scale-95 cursor-pointer hover:underline"
+              className="text-[#6355C7] hover:text-[#4a4092] cursor-pointer hover:underline"
               onClick={() => navigate("registration")}
             >
               Зарегистрироваться

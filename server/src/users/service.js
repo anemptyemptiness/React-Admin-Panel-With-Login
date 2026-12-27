@@ -22,7 +22,7 @@ const userService = {
             void smtp.sendMail(
                 user.email,
                 "Task 5 itransition: Подтверждение регистрации",
-                getRegistrationTemplate(encryptEmail(email)),
+                getRegistrationTemplate(encryptEmail(user.email)),
             );
         } catch {}
     },

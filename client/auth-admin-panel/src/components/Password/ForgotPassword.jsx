@@ -91,14 +91,14 @@ export function ForgotPassword() {
                 </div>
                 <div className="flex flex-col min-w-0">
                   <button
-                    className={`h-8 rounded-lg text-[#FFFFFF] font-medium bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] active:scale-95 ${canSend ? "" : "cursor-not-allowed"}`}
+                    className={`h-8 rounded-lg text-[#FFFFFF] font-medium bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] ${canSend ? "" : "cursor-not-allowed"}`}
                     onClick={handleForgotPassword}
                     disabled={!canSend}
                   >
                     Отправить ссылку
                   </button>
                   <button
-                    className="h-8 text-[#6355C7] hover:text-[#5042AE] active:scale-95 underline cursor-pointer"
+                    className="h-8 text-[#6355C7] hover:text-[#5042AE] underline cursor-pointer"
                     onClick={() => {
                       navigate("/", { replace: true });
                     }}

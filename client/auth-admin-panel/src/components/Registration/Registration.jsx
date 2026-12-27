@@ -142,7 +142,7 @@ export function Registration() {
               </div>
               <button
                 type="button"
-                className="p-1 mr-1 active:scale-95 cursor-pointer"
+                className="p-1 mr-1 cursor-pointer"
                 onPointerCancel={hidePassword}
                 onPointerDown={showPassword}
                 onPointerUp={hidePassword}
@@ -169,7 +169,7 @@ export function Registration() {
               </div>
               <button
                 type="button"
-                className="p-1 mr-1 active:scale-95 cursor-pointer"
+                className="p-1 mr-1 cursor-pointer"
                 onPointerCancel={hidePassword}
                 onPointerDown={showPassword}
                 onPointerUp={hidePassword}
@@ -196,7 +196,7 @@ export function Registration() {
               )}
               <button
                 type="submit"
-                className={`mt-4 h-10 rounded-lg text-[#FFFFFF] bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] active:scale-95 ${isError ? "cursor-not-allowed" : ""}`}
+                className={`mt-4 h-10 rounded-lg text-[#FFFFFF] bg-[#6355C7] hover:bg-[#5042AE] hover:text-[#FFFAFA] ${isError ? "cursor-not-allowed" : ""}`}
                 onClick={handleSubmit}
                 disabled={isFormInvalid}
               >

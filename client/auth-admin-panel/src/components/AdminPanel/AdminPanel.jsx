@@ -67,7 +67,8 @@ export function AdminPanel() {
   }
 
   const [checkedIds, setCheckedIds] = useState([]);
-  const isAllChecked = items.length > 0 && checkedIds.length === items.length;
+  const isAllChecked =
+    items.length > 0 && items.every((item) => checkedIds.includes(item.id));
 
   const selectedEmails = items
     .filter((item) => checkedIds.includes(item.id))
@@ -261,7 +262,7 @@ export function AdminPanel() {
                   <td className="p-4">
                     <input
                       type="checkbox"
-                      className="cursor-pointer active:scale-95"
+                      className="cursor-pointer"
                       checked={checkedIds.includes(item.id)}
                       onChange={() => {
                         handleCheckOne(item.id);
